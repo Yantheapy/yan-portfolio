@@ -164,7 +164,7 @@ def edu(institution, location, degree, dates, detail=None):
 
 
 # ---------- shared blocks ----------
-QUBE = job('QUBE Development LLC (LSR Group subsidiary), healthcare &amp; education developer', 'Dubai, UAE',
+QUBE = job('QUBE Development LLC (LSR Group subsidiary), real estate developer', 'Dubai, UAE',
            'Director of Special Projects', 'Apr 2025 – May 2026',
            'Owner-side strategy and feasibility lead for an AED 240M+ portfolio · reported to the CEO and Board',
            ['Led feasibility and investment structuring for an AED 240M+ healthcare and education portfolio: multi-scenario investment cases (8-year IRR / NPV / payback, Monte Carlo) behind board go/no-go decisions, including a 620 sqm polyclinic and veterinary clinic (AED 9M CAPEX).',
