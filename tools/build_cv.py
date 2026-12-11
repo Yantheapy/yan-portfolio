@@ -136,7 +136,7 @@ SKINS = {
 SEP = ' &nbsp;|&nbsp; ' if SKIN == 'times' else ' &nbsp;·&nbsp; '
 CONTACT = SEP.join([
     'Dubai, UAE', '+971 58 872 3184',
-    '<a href="mailto:yantherapy@gmail.com">yantherapy@gmail.com</a>',
+    '<a href="mailto:yan@ngouen.com">yan@ngouen.com</a>',
     '<a href="https://www.linkedin.com/in/yan-ngouen/">linkedin.com/in/yan-ngouen</a>',
     '<a href="https://ngouen.com/">ngouen.com</a>',
 ])
