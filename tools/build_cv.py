@@ -138,7 +138,7 @@ CONTACT = SEP.join([
     'Dubai, UAE', '+971 58 872 3184',
     '<a href="mailto:yantherapy@gmail.com">yantherapy@gmail.com</a>',
     '<a href="https://www.linkedin.com/in/yan-ngouen/">linkedin.com/in/yan-ngouen</a>',
-    '<a href="https://yantheapy.github.io/yan-portfolio/">yantheapy.github.io/yan-portfolio</a>',
+    '<a href="https://ngouen.com/">ngouen.com</a>',
 ])
 LANGUAGES = 'English (fluent) · Russian (native)'
 VISA = 'UAE residence via investor visa (self-sponsored); no employer sponsorship required'
