@@ -186,7 +186,7 @@ SYNERGY = job('Synergy University, large multi-faculty university (business, med
                'Led four medical-clinic M&amp;A transactions end to end: origination, due diligence, valuation and integration.',
                'Owned financial planning and budgeting across six units; built an enterprise analytics framework (NPS, CSAT, operational KPIs).'])
 
-ZENITH = job('VC Zenith (Gazprom), professional volleyball club', 'St Petersburg, Russia',
+ZENITH = job('VC Zenit (Gazprom), professional volleyball club', 'St Petersburg, Russia',
              'Head of Rehabilitation / Medical Consultant', '2021 – 2023', None,
              ['Clinical lead for the club&rsquo;s rehabilitation and medical programme, alongside the Frankfurt School MBA.'])
 
