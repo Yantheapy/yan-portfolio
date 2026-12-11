@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yan Ngouen — CV</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{--ink:#0E1117;--ink2:#171C28;--paper:#FFFFFF;--bg:#F6F7F9;--text:#1B2230;--muted:#5B6472;--line:#E6E9EF;--accent:#3B5BDB;--accent2:#7C9CFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+  a{color:var(--accent);text-decoration:none}
+
+  .bar{position:sticky;top:0;z-index:20;background:rgba(14,17,23,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .bar-in{max-width:880px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .bar a.back{color:#C7CEDA;font-size:13px;margin-right:auto;padding:6px 0}
+  .bar a.back:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:9px 15px;border-radius:999px;transition:transform .15s,background .2s,border-color .2s}
+  .btn.pri{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(59,91,219,.7)}
+  .btn.pri:hover{transform:translateY(-1px);background:#2F4BC4}
+
+  .doc{max-width:880px;margin:26px auto 70px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -28px rgba(22,32,68,.25);padding:44px 52px}
+  .name{font-size:38px;font-weight:700;color:var(--ink);line-height:1}
+  .headline{font-size:16px;color:var(--accent);font-weight:600;margin-top:8px}
+  .contact{font-size:13.5px;color:var(--muted);margin-top:12px}
+  .contact a{text-decoration:underline;text-underline-offset:3px}
+  .toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:13px}
+  .toc a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+  .toc a:hover{color:var(--accent)}
+
+  .sec{font-family:'Space Grotesk';font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 14px;padding-bottom:7px;border-bottom:2px solid var(--line);scroll-margin-top:70px}
+  p.lead{font-size:14.5px;color:var(--text);line-height:1.6}
+  .comp{font-size:14px;margin:7px 0;color:var(--text)}
+  .comp b{color:var(--ink);font-family:'Space Grotesk';font-weight:600}
+  .comp.ai{display:flex;gap:10px}.comp.ai b{flex:0 0 96px}
+
+  ul{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+  li{position:relative;padding-left:18px;font-size:13.5px;color:var(--text);line-height:1.5}
+  li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  ul.ach li{font-size:14px}
+  ul.ach li b{color:var(--ink);font-weight:600}
+
+  .job{margin:18px 0}
+  .jh,.jh2{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .jh .co{font-size:16px;font-weight:600;color:var(--ink)}
+  .jh .loc{font-size:13px;color:var(--muted);font-family:'Space Grotesk';white-space:nowrap}
+  .jh2 .ti{font-size:14.5px;font-weight:500;color:var(--ink2)}
+  .jh2 .dt{font-size:13px;color:var(--muted);font-family:'Space Grotesk';white-space:nowrap}
+  .scope{font-size:13px;color:var(--muted);margin:2px 0 8px}
+  .earlier{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+  .earlier b{color:var(--text);font-weight:600}
+  .edu{margin:12px 0}
+  .edu .jh .co{font-size:15px}
+  .edu ul{margin-top:2px}
+
+  @media(max-width:640px){.doc{padding:30px 22px;margin:16px;border-radius:12px}.name{font-size:30px}.jh .loc,.jh2 .dt{white-space:normal}}
+
+  @media print{
+    .bar,.toc{display:none}
+    .doc{box-shadow:none;border:0;margin:0;max-width:100%;padding:0;border-radius:0}
+    body{background:#fff;font-size:13.3px;line-height:1.32}
+    .name{font-size:27px}
+    .headline{font-size:14.5px;margin-top:5px}
+    .contact{font-size:11.6px;margin-top:5px}
+    .sec{font-size:10.5px;margin:11px 0 6px;padding-bottom:4px}
+    p.lead{font-size:13.3px;line-height:1.36}
+    .comp{font-size:12.8px;margin:3px 0}
+    .job{margin:8px 0}
+    .jh,.jh2,.scope{break-inside:avoid;break-after:avoid}
+    .sec{break-after:avoid}
+    li{break-inside:avoid}
+    .job.keep{break-inside:avoid}
+    .jh .co{font-size:14px}
+    .jh .loc,.jh2 .ti,.jh2 .dt,.scope{font-size:12.2px}
+    .jh2 .ti{font-size:13px}
+    .scope{margin:0 0 4px}
+    li{font-size:13.3px;line-height:1.32;padding-left:14px}
+    li::before{top:7px;width:4px;height:4px}
+    ul{gap:2px}
+    ul.ach li{font-size:13.3px}
+    .earlier{font-size:12.6px;margin:7px 0 0}
+    .edu{margin:5px 0;break-inside:avoid}
+    .edu .jh .co{font-size:13.3px}
+    a{color:var(--text)}
+  }
+
+  @media print{
+    body,h1,h2,h3,h4,.sec,.name,.headline,.comp b,.jh .loc,.jh2 .dt,.earlier b{font-family:'Times New Roman',Times,'Liberation Serif',serif;letter-spacing:0}
+    body{font-size:14px;line-height:1.22;color:#000}
+    .name{text-align:center;font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#000;line-height:1.1}
+    .headline{text-align:center;font-size:13.6px;font-weight:700;color:#000;margin-top:4px;text-wrap:balance}
+    .contact{text-align:center;font-size:13px;color:#000;margin-top:3px}
+    .contact a{text-decoration:none;color:#000}
+    .sec{font-size:13.4px;font-weight:700;letter-spacing:.03em;color:#000;border-bottom:1px solid #000;padding-bottom:1px;margin:9px 0 4px}
+    p.lead{font-size:14px;line-height:1.22;color:#000;text-align:justify}
+    .comp{font-size:14px;margin:1px 0;color:#000}.comp b{color:#000;font-weight:700}
+    .job{margin:5px 0;break-inside:avoid}
+    .jh,.jh2{gap:10px}
+    .comp.ai{display:flex;gap:8px}.comp.ai b{flex:0 0 86px}
+    .jh .co{font-size:14px;font-weight:700;color:#000}
+    .jh .loc{font-size:14px;font-weight:700;color:#000}
+    .jh2 .ti{font-size:14px;font-style:italic;font-weight:400;color:#000}
+    .jh2 .dt{font-size:14px;font-style:italic;color:#000}
+    .scope{font-size:13.4px;color:#000;margin:0 0 1px}
+    ul{gap:0}
+    li,ul.ach li{font-size:14px;line-height:1.22;padding-left:12px;color:#000;text-align:justify}
+    li::before{content:"\2022";background:none;width:auto;height:auto;left:1px;top:0;border-radius:0;color:#000}
+    ul.ach li b{color:#000;font-weight:700}
+    .earlier{font-size:14px;color:#000;margin:4px 0 0}.earlier b{color:#000}
+    .edu{margin:4px 0}
+    .edu .jh .co{font-size:14px}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="back" href="index.html">&larr; Portfolio</a>
+      <a class="btn pri" href="YanNgouen_CV_Healthcare.pdf" download>&#8595; Download PDF</a>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1 class="name">Yan Ngouen</h1>
+    <div class="headline">Healthcare &amp; education executive · COO / CEO-level operator · capital, governance &amp; operations</div>
+    <div class="contact">Dubai, UAE &nbsp;|&nbsp; +971 58 872 3184 &nbsp;|&nbsp; <a href="mailto:yantherapy@gmail.com">yantherapy@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/yan-ngouen/">linkedin.com/in/yan-ngouen</a> &nbsp;|&nbsp; <a href="https://yantheapy.github.io/yan-portfolio/">yantheapy.github.io/yan-portfolio</a></div>
+    <nav class="toc" aria-label="Sections"><a href="#profile">Profile</a><a href="#achievements">Key achievements</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#mandates">Mandates &amp; advisory</a><a href="#education">Education</a></nav>
+
+    <h2 class="sec" id="profile">Profile</h2>
+    <p class="lead">Healthcare and education executive, clinician by training: CEO and COO mandates across a multi-country rehabilitation network, a ~RUB 1B six-unit university group and DHA-regulated clinics; four clinic M&amp;A transactions led end to end; governance built to DHA / JCI / ISO 13485. Currently COO of a founder-led Dubai design-and-build company (~AED 30M revenue, ~200 staff), applying the same operating system (P&amp;L and cash control, unit economics, KPI governance) outside healthcare. Executive MSc (LSE), MBA (Frankfurt School, Distinction), TRIUM Global EMBA in progress.</p>
+
+    <h2 class="sec" id="achievements">Key achievements</h2>
+    <ul class="ach">
+      <li><b>Synergy University:</b> ~40% revenue CAGR on ~RUB 1B across six business units and 150+ staff; four medical-clinic M&amp;A transactions led end to end.</li>
+      <li><b>Multi-country rehabilitation network:</b> P&amp;L, cash-flow forecasting and clinical protocols rebuilt under a fixed-term CEO transformation mandate: 5,000+ patients a year, 100+ staff.</li>
+      <li><b>DHA-regulated dental clinic:</b> operating model rebuilt in seven weeks — a 31-KPI Balanced Scorecard, 14 SOPs to DHA / JCI / ISO 13485 and the JCI accreditation pathway.</li>
+      <li><b>Capital:</b> AED 240M+ healthcare and education portfolio structured for board go/no-go decisions; AED 1.0B+ collection turned into an investable institution with an AED 204.8M project-finance facility.</li>
+    </ul>
+
+    <h2 class="sec" id="expertise">Areas of expertise</h2>
+    <div class="comp"><b>Clinical governance:</b>&nbsp; DHA / JCI / ISO 13485 · SOPs and CAPA · Quintuple Aim · multi-site clinical operations</div>
+    <div class="comp"><b>Operations &amp; P&amp;L:</b>&nbsp; P&amp;L ownership · management accounts · unit economics · cash-flow forecasting · cost control</div>
+    <div class="comp"><b>Capital &amp; transactions:</b>&nbsp; Clinic M&amp;A (due diligence, valuation, integration) · JV structuring · IRR / NPV / Monte Carlo</div>
+    <div class="comp"><b>Governance &amp; reporting:</b>&nbsp; Board reporting · Balanced Scorecard and KPI systems · budget approval · NPS / CSAT</div>
+
+    <h2 class="sec" id="experience">Professional experience</h2>
+
+    <div class="job">
+      <div class="jh"><span class="co">Rem House (Top Rem House Contracting LLC), premium residential design &amp; build</span><span class="loc">Dubai, UAE</span></div>
+      <div class="jh2"><span class="ti">Chief Operating Officer</span><span class="dt">Sep 2026 – Present</span></div>
+      <div class="scope">~AED 30M revenue · 24 live projects · ~200 staff · reports to the founder &amp; GM · full operating authority</div>
+      <ul>
+        <li>Built the management accounts from zero (monthly P&amp;L by cost layer and product; a 22-step close delivering the preliminary P&amp;L by day 10) and a 13-week cash-flow forecast: the first view of the weekly funding need.</li>
+        <li>Introduced unit economics per project; the findings set a 20% minimum margin on every contract and a procurement ceiling of 65% of sale price, approved by the founder.</li>
+        <li>Restored budget discipline (approved project budgets from 0 of 20 to 13), built the 2027 budget with 14 owned KPIs and reconciled CRM and accounting into one source of truth with a role-based dashboard.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="jh"><span class="co">QUBE Development LLC (LSR Group subsidiary), healthcare &amp; education developer</span><span class="loc">Dubai, UAE</span></div>
+      <div class="jh2"><span class="ti">Director of Special Projects</span><span class="dt">Apr 2025 – May 2026</span></div>
+      <div class="scope">Owner-side strategy and feasibility lead for an AED 240M+ portfolio · reported to the CEO and Board</div>
+      <ul>
+        <li>Led feasibility and investment structuring for an AED 240M+ healthcare and education portfolio: multi-scenario investment cases (8-year IRR / NPV / payback, Monte Carlo) behind board go/no-go decisions, including a 620 sqm polyclinic and veterinary clinic (AED 9M CAPEX).</li>
+        <li>Structured the Haim Global medical-aesthetics JV: due diligence, financial modelling and a governance framework for board approval.</li>
+        <li>Commissioned a real-time investment analytics platform (scenario modelling, Monte Carlo) for CEO / CFO-level portfolio decisions; continued post-mandate as adviser to the founder on a cross-border M&amp;A transaction.</li>
+      </ul>
+    </div>
+
+    <div class="job keep">
+      <div class="jh"><span class="co">International rehabilitation group</span><span class="loc">Dubai &amp; international</span></div>
+      <div class="jh2"><span class="ti">Chief Executive Officer — Transformation (fixed-term mandate)</span><span class="dt">Nov 2024 – May 2025</span></div>
+      <div class="scope">Multi-country network · 5,000+ patients a year · 100+ clinical and administrative staff</div>
+      <ul>
+        <li>Led market entry in Kazakhstan, the UAE, Russia and Ukraine with scalable service and commercial models.</li>
+        <li>Standardised care delivery with evidence-based protocols and HRM frameworks, reducing clinical variability.</li>
+        <li>Rebuilt the P&amp;L, cash-flow forecasting and unit economics as the foundation for multi-country scale.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="jh"><span class="co">Synergy University, large multi-faculty university (business, medicine, digital)</span><span class="loc">Moscow, Russia</span></div>
+      <div class="jh2"><span class="ti">Chief Commercial Officer / COO</span><span class="dt">Jun 2023 – Nov 2024</span></div>
+      <div class="scope">~RUB 1B revenue · six business units · 150+ staff · reported to the founder / CEO</div>
+      <ul>
+        <li>Drove ~40% revenue CAGR via portfolio optimisation, KPI-driven management and medical-faculty repositioning.</li>
+        <li>Led four medical-clinic M&amp;A transactions end to end: origination, due diligence, valuation and integration.</li>
+        <li>Owned financial planning and budgeting across six units; built an enterprise analytics framework (NPS, CSAT, operational KPIs).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="jh"><span class="co">VC Zenith (Gazprom), professional volleyball club</span><span class="loc">St Petersburg, Russia</span></div>
+      <div class="jh2"><span class="ti">Head of Rehabilitation / Medical Consultant</span><span class="dt">2021 – 2023</span></div>
+      <ul>
+        <li>Clinical lead for the club&rsquo;s rehabilitation and medical programme, alongside the Frankfurt School MBA.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="jh"><span class="co">SportKlinika Plus, private rehabilitation clinic</span><span class="loc">St Petersburg, Russia</span></div>
+      <div class="jh2"><span class="ti">Commercial Director / Head of Rehabilitation</span><span class="dt">2018 – 2021</span></div>
+      <ul>
+        <li>Built the rehabilitation department from inception into the top-rated unit in St Petersburg; 600%+ profit growth over the tenure.</li>
+        <li>Combined clinical and commercial leadership (service lines, partnerships, patient acquisition) with data-driven quality management, improving outcomes and efficiency.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="mandates">Mandates, projects &amp; advisory</h2>
+    <div class="job">
+      <div class="jh"><span class="co">Premium DHA-regulated multidisciplinary dental clinic</span><span class="loc">Dubai, UAE</span></div>
+      <div class="jh2"><span class="ti">Chief Executive Officer, transformation mandate</span><span class="dt">2026</span></div>
+      <ul>
+        <li>Rebuilt the operating model in seven weeks: a 31-KPI Balanced Scorecard across the Quintuple Aim, 14 SOPs aligned to DHA / JCI / ISO 13485 and a CAPA quality methodology, establishing the JCI accreditation pathway.</li>
+        <li>Shipped a role-based operating platform with a financial and operational dashboard for ownership, plus a sales-enablement system (positioning, objection handling, treatment-coordinator playbooks).</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="jh"><span class="co">Heritage museum</span><span class="loc">Dubai, UAE</span></div>
+      <div class="jh2"><span class="ti">Investment case &amp; capital raise</span><span class="dt">2025 – Present</span></div>
+      <ul>
+        <li>Leading the investment case and capital raise for a museum anchored by a ~AED 1.0B collection (AED 183.8M CAPEX; AED 204.8M project-finance facility structured): multi-year model with 5-year IRR / NPV, scenario, sensitivity and Monte Carlo analysis, a ~70-page business plan, equity and governance structure.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="jh"><span class="co">UMED, medical university (postgraduate &amp; digital health)</span><span class="loc"></span></div>
+      <div class="jh2"><span class="ti">Strategic Advisor to the Board</span><span class="dt">2024 – Present</span></div>
+      <ul>
+        <li>Advise the executive team on growth strategy and digital-health education; designed and launched seven postgraduate programmes; built the financial model and M&amp;A roadmap for a five-year expansion plan.</li>
+      </ul>
+    </div>
+    <p class="earlier"><b>Earlier:</b> Medical Education Director, RockTape (Europe &amp; Mediterranean), programmes in 30+ countries · 2018 – 2019</p>
+
+    <h2 class="sec" id="education">Education</h2>
+    <div class="job edu">
+      <div class="jh"><span class="co">TRIUM — NYU Stern / LSE / HEC Paris</span><span class="loc">New York · London · Paris</span></div>
+      <div class="jh2"><span class="ti">Global Executive MBA (in progress)</span><span class="dt">2026 – 2028</span></div>
+      <ul>
+        <li>US$30,000 merit scholarship</li>
+      </ul>
+    </div>
+    <div class="job edu">
+      <div class="jh"><span class="co">London School of Economics and Political Science (LSE)</span><span class="loc">London, UK</span></div>
+      <div class="jh2"><span class="ti">Executive MSc Health Economics, Policy and Management</span><span class="dt">2024 – 2026</span></div>
+      <ul>
+        <li>Thesis: HTA readiness in the GCC, a framework for investment prioritisation</li>
+      </ul>
+    </div>
+    <div class="job edu">
+      <div class="jh"><span class="co">Frankfurt School of Finance &amp; Management</span><span class="loc">Frankfurt, Germany</span></div>
+      <div class="jh2"><span class="ti">MBA, International Healthcare Management (Distinction)</span><span class="dt">2021 – 2023</span></div>
+    </div>
+    <div class="job edu">
+      <div class="jh"><span class="co">Vincent Pol University</span><span class="loc">Lublin, Poland</span></div>
+      <div class="jh2"><span class="ti">MSc &amp; BSc, Rehabilitation Medicine (Valedictorian)</span><span class="dt">2013 – 2021</span></div>
+      <ul>
+        <li>BSc 2013–2016 · MSc 2016–2021</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="additional">Additional information</h2>
+    <div class="comp ai"><b>Awards:</b><span>MedLeads All-Russian Healthcare Management Competition (winner) · Best Rehabilitation Department, St Petersburg</span></div>
+    <div class="comp ai"><b>Languages:</b><span>English (fluent) · Russian (native)</span></div>
+    <div class="comp ai"><b>Visa status:</b><span>UAE residence via investor visa (self-sponsored); no employer sponsorship required</span></div>
+  </main>
+</body>
+</html>
