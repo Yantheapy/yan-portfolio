@@ -91,9 +91,6 @@
 
   /* HERO (dark) */
   .hero{background:var(--ink);color:#EEF1F6;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;
-    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-    background-size:34px 34px;mask-image:radial-gradient(circle at 30% 20%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 30% 20%,#000,transparent 75%)}
   .hero::after{content:"";position:absolute;width:540px;height:540px;right:-120px;top:-180px;border-radius:50%;
     background:radial-gradient(circle,rgba(59,91,219,.30),transparent 62%);filter:blur(20px);pointer-events:none}
   .hero .wrap{position:relative;padding:56px 24px 52px}
@@ -160,7 +157,6 @@
 
   /* CASES */
   .case{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin-bottom:18px;box-shadow:var(--shadow-light)}
-  .case .tag{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
   .case h3{font-size:23px;margin:8px 0 4px;color:var(--ink)}
   .case .ctx{color:var(--muted);font-size:14px;margin-bottom:14px}
   .blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:6px 0 4px}
@@ -173,6 +169,7 @@
   .outcome{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .outcome .o{font-size:13px;padding:7px 13px;border-radius:999px;background:rgba(18,184,134,.09);border:1px solid rgba(18,184,134,.28);color:var(--good-ink);font-weight:500}
   .outcome .o::before{content:"→ ";color:var(--good)}
+  @media screen and (min-width:721px){.case .outcome{display:none}} /* wider screens: the Result text carries the outcomes; the chips are the phone summary */
   .case-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
   .btn.outline{background:transparent;color:var(--accent);border-color:var(--accent);padding:10px 20px;font-size:14px}
   .btn.outline:hover{background:rgba(59,91,219,.07)}
@@ -194,8 +191,6 @@
   .scn button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .ev-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
   .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .kpis.four{grid-template-columns:repeat(4,1fr)}
-  @media(max-width:860px){.kpis.four{grid-template-columns:repeat(2,1fr)}}
   .kpi{background:#1B2230;border:1px solid #2C3650;border-radius:8px;padding:10px 12px}
   .kpi .l{font-size:12px;color:var(--dark-muted);line-height:1.35}
   .kpi .v{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#EAEEF6;margin-top:4px;font-weight:600;white-space:nowrap}
@@ -220,7 +215,7 @@
     .js .case{display:flex;flex-direction:column}
     .js .case .blocks{display:contents}
     .js .case .block{margin-top:12px}
-    .js .case .tag{order:1}.js .case h3{order:2}.js .case .ctx{order:3;margin-bottom:0}
+    .js .case h3{order:2}.js .case .ctx{order:3;margin-bottom:0}
     .js .case .block:nth-child(1){order:4}
     .js .case .outcome{order:5}
     .js .case .case-actions{order:6}
@@ -336,7 +331,6 @@
       <p class="sec-sub">Four mandates where capital, governance and operations had to work as one system. The clinic and museum cases have live models you can open; their figures are the models' own, shared with the owners' permission.</p>
 
       <article class="case" id="case-clinic">
-        <div class="tag">Investment decision · UAE real estate developer</div>
         <h3>A board go/no-go on a multi-year clinic programme</h3>
         <div class="ctx">Director of Special Projects, UAE real estate developer · AED 240M+ healthcare &amp; education portfolio · 2025–26</div>
         <div class="blocks">
@@ -400,7 +394,6 @@
       </article>
 
       <article class="case" id="case-university">
-        <div class="tag">Commercial &amp; operating leadership · private university group</div>
         <h3>M&amp;A-led growth of a ~RUB 1B private university group</h3>
         <div class="ctx">Chief Commercial Officer / COO · Synergy University, Moscow — business, medicine and digital faculties · Jun 2023 – Nov 2024</div>
         <div class="blocks">
@@ -409,27 +402,16 @@
           <div class="block"><div class="k">Result</div><p>~40% revenue CAGR, four acquisitions closed and integrated, and a single analytics framework the leadership team ran the group on.</p></div>
         </div>
 
-        <div class="ev" role="group" aria-label="University group mandate summary">
-          <div class="ev-head"><div class="ev-title">Group scope · Jun 2023 – Nov 2024</div></div>
-          <div class="kpis four">
-            <div class="kpi"><div class="l">Annual revenue</div><div class="v">~RUB 1B</div><div class="b">six business units</div></div>
-            <div class="kpi"><div class="l">Revenue CAGR</div><div class="v">~40%</div><div class="b">portfolio optimisation · KPI management</div></div>
-            <div class="kpi"><div class="l">M&amp;A transactions</div><div class="v">4</div><div class="b">medical clinics · end-to-end</div></div>
-            <div class="kpi"><div class="l">Team</div><div class="v">150+</div><div class="b">across six units</div></div>
-          </div>
-        </div>
-
         <div class="outcome"><span class="o">~40% revenue CAGR</span><span class="o">Four acquisitions closed and integrated</span><span class="o">One analytics framework across six units</span></div>
       </article>
 
       <article class="case" id="case-museum">
-        <div class="tag">Capital raise · cultural institution, Dubai</div>
         <h3>A landmark private collection, made investable</h3>
         <div class="ctx">Byzantine &amp; Eastern-Christian heritage museum, Dubai · leading the investment case and capital raise · 2025–present</div>
         <div class="blocks">
           <div class="block"><div class="k">Challenge</div><p>Turn a landmark private collection into a board-ready vehicle a family office or strategic investor could underwrite — an institution, not a passion project.</p></div>
           <div class="block"><div class="k">What I did</div><p>The full investor package: multi-year financial model (CAPEX, financing, monthly P&amp;L and cash flow, IRR / NPV, scenarios, Monte-Carlo), a ~70-page business plan, visitor and market analysis benchmarked to Louvre Abu Dhabi and the Met, and the equity and governance structure for the raise.</p></div>
-          <div class="block"><div class="k">Result</div><p>An AED 1.0B+ collection structured into a governed, capitalised institution with an AED 204.8M project-finance facility — positioned as cultural diplomacy aligned with the UAE cultural-tourism strategy and the UN SDGs. Capital raise active.</p></div>
+          <div class="block"><div class="k">Result</div><p>An AED 1.0B+ collection structured into a governed, capitalised institution with an AED 204.8M project-finance facility — positioned as cultural diplomacy aligned with the UAE cultural-tourism strategy and the UN SDGs, the first of its kind in the GCC. Capital raise active.</p></div>
         </div>
 
         <div class="ev" role="group" aria-label="Museum investment case preview">
@@ -461,24 +443,12 @@
       </article>
 
       <article class="case" id="case-platform">
-        <div class="tag">Operational transformation · DHA-regulated clinic, Dubai</div>
         <h3>From scattered documents to an audit-ready clinic</h3>
         <div class="ctx">Chief Executive Officer, transformation mandate · premium DHA-regulated dental clinic, Dubai · 2026</div>
         <div class="blocks">
           <div class="block"><div class="k">Challenge</div><p>Scaling a regulated clinic while governance, quality, sales and operations lived in scattered documents — no single, access-controlled source of truth and no way to see the numbers.</p></div>
           <div class="block"><div class="k">What I did</div><p>Mapped and redesigned the core business processes, built the governance and quality backbone — a 31-KPI Balanced Scorecard, 14 SOPs, CAPA continuous improvement, patient-risk and RAID registers — and put it on one internal platform for management and clinicians, bilingual RU/EN.</p></div>
           <div class="block"><div class="k">Result</div><p>Governance, marketing and finance model in place in seven weeks; the scorecard live; operations measurable and audit-ready, with the clinic on a JCI-accreditation pathway.</p></div>
-        </div>
-
-        <div class="ev" role="group" aria-label="Operating model summary">
-          <div class="ev-head"><div class="ev-title">Operating model · strategy ↔ operations ↔ quality, in sync</div></div>
-          <div class="kpis four">
-            <div class="kpi"><div class="l">Time to operating model</div><div class="v">7 weeks</div><div class="b">governance, marketing, finance</div></div>
-            <div class="kpi"><div class="l">Balanced Scorecard</div><div class="v">31 KPIs</div><div class="b">Quintuple Aim frame · live</div></div>
-            <div class="kpi"><div class="l">Standard procedures</div><div class="v">14 SOPs</div><div class="b">+ CAPA, patient-risk and RAID registers</div></div>
-            <div class="kpi"><div class="l">Quality pathway</div><div class="v">JCI</div><div class="b">DHA / JCI / ISO 13485 aligned</div></div>
-          </div>
-          <p class="ev-cap">Goal cascade from strategy to the floor; qualitative signals (NPS, CSAT, outcomes) tied to the quantitative (P&amp;L, unit economics, KPIs); results feed back into re-planning.</p>
         </div>
 
         <div class="outcome"><span class="o">One source of truth</span><span class="o">Operations audit-ready</span><span class="o">JCI pathway</span></div>
