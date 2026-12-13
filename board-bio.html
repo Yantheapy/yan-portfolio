@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yan Ngouen — Board biography</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{--ink:#0E1117;--ink2:#171C28;--paper:#FFFFFF;--bg:#F6F7F9;--text:#1B2230;--muted:#5B6472;--line:#E6E9EF;--accent:#3B5BDB;--accent2:#7C9CFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+  a{color:var(--accent);text-decoration:none}
+
+  .bar{position:sticky;top:0;z-index:20;background:rgba(14,17,23,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .bar-in{max-width:880px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .bar a.back{color:#C7CEDA;font-size:13px;margin-right:auto;padding:6px 0}
+  .bar a.back:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:9px 15px;border-radius:999px;transition:transform .15s,background .2s,border-color .2s}
+  .btn.pri{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(59,91,219,.7)}
+  .btn.pri:hover{transform:translateY(-1px);background:#2F4BC4}
+
+  .doc{max-width:880px;margin:26px auto 70px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -28px rgba(22,32,68,.25);padding:44px 52px}
+  .name{font-size:38px;font-weight:700;color:var(--ink);line-height:1}
+  .headline{font-size:16px;color:var(--accent);font-weight:600;margin-top:8px}
+  .contact{font-size:13.5px;color:var(--muted);margin-top:12px}
+  .contact a{text-decoration:underline;text-underline-offset:3px}
+  .toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:13px}
+  .toc a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+  .toc a:hover{color:var(--accent)}
+
+  .sec{font-family:'Space Grotesk';font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 14px;padding-bottom:7px;border-bottom:2px solid var(--line);scroll-margin-top:70px}
+  p.lead{font-size:14.5px;color:var(--text);line-height:1.6}
+  .comp{font-size:14px;margin:7px 0;color:var(--text)}
+  .comp b{color:var(--ink);font-family:'Space Grotesk';font-weight:600}
+  .comp.ai{display:flex;gap:10px}.comp.ai b{flex:0 0 96px}
+
+  ul{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+  li{position:relative;padding-left:18px;font-size:13.5px;color:var(--text);line-height:1.5}
+  li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  ul.ach li{font-size:14px}
+  ul.ach li b{color:var(--ink);font-weight:600}
+
+  .job{margin:18px 0}
+  .jh,.jh2{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .jh .co{font-size:16px;font-weight:600;color:var(--ink)}
+  .jh .loc{font-size:13px;color:var(--muted);font-family:'Space Grotesk';white-space:nowrap}
+  .jh2 .ti{font-size:14.5px;font-weight:500;color:var(--ink2)}
+  .jh2 .dt{font-size:13px;color:var(--muted);font-family:'Space Grotesk';white-space:nowrap}
+  .scope{font-size:13px;color:var(--muted);margin:2px 0 8px}
+  .earlier{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+  .earlier b{color:var(--text);font-weight:600}
+  .edu{margin:12px 0}
+  .edu .jh .co{font-size:15px}
+  .edu ul{margin-top:2px}
+
+  @media(max-width:640px){.doc{padding:30px 22px;margin:16px;border-radius:12px}.name{font-size:30px}.jh .loc,.jh2 .dt{white-space:normal}}
+
+  @media print{
+    .bar,.toc{display:none}
+    .doc{box-shadow:none;border:0;margin:0;max-width:100%;padding:0;border-radius:0}
+    body{background:#fff;font-size:13.3px;line-height:1.32}
+    .name{font-size:27px}
+    .headline{font-size:14.5px;margin-top:5px}
+    .contact{font-size:11.6px;margin-top:5px}
+    .sec{font-size:10.5px;margin:11px 0 6px;padding-bottom:4px}
+    p.lead{font-size:13.3px;line-height:1.36}
+    .comp{font-size:12.8px;margin:3px 0}
+    .job{margin:8px 0}
+    .jh,.jh2,.scope{break-inside:avoid;break-after:avoid}
+    .sec{break-after:avoid}
+    li{break-inside:avoid}
+    .job.keep{break-inside:avoid}
+    .jh .co{font-size:14px}
+    .jh .loc,.jh2 .ti,.jh2 .dt,.scope{font-size:12.2px}
+    .jh2 .ti{font-size:13px}
+    .scope{margin:0 0 4px}
+    li{font-size:13.3px;line-height:1.32;padding-left:14px}
+    li::before{top:7px;width:4px;height:4px}
+    ul{gap:2px}
+    ul.ach li{font-size:13.3px}
+    .earlier{font-size:12.6px;margin:7px 0 0}
+    .edu{margin:5px 0;break-inside:avoid}
+    .edu .jh .co{font-size:13.3px}
+    a{color:var(--text)}
+  }
+
+  @media print{
+    body,h1,h2,h3,h4,.sec,.name,.headline,.comp b,.jh .loc,.jh2 .dt,.earlier b{font-family:'Times New Roman',Times,'Liberation Serif',serif;letter-spacing:0}
+    body{font-size:14px;line-height:1.22;color:#000}
+    .name{text-align:center;font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#000;line-height:1.1}
+    .headline{text-align:center;font-size:13.6px;font-weight:700;color:#000;margin-top:4px;text-wrap:balance}
+    .contact{text-align:center;font-size:13px;color:#000;margin-top:3px}
+    .contact a{text-decoration:none;color:#000}
+    .sec{font-size:13.4px;font-weight:700;letter-spacing:.03em;color:#000;border-bottom:1px solid #000;padding-bottom:1px;margin:9px 0 4px}
+    p.lead{font-size:14px;line-height:1.22;color:#000;text-align:justify}
+    .comp{font-size:14px;margin:1px 0;color:#000}.comp b{color:#000;font-weight:700}
+    .job{margin:5px 0;break-inside:avoid}
+    .jh,.jh2{gap:10px}
+    .comp.ai{display:flex;gap:8px}.comp.ai b{flex:0 0 86px}
+    .jh .co{font-size:14px;font-weight:700;color:#000}
+    .jh .loc{font-size:14px;font-weight:700;color:#000}
+    .jh2 .ti{font-size:14px;font-style:italic;font-weight:400;color:#000}
+    .jh2 .dt{font-size:14px;font-style:italic;color:#000}
+    .scope{font-size:13.4px;color:#000;margin:0 0 1px}
+    ul{gap:0}
+    li,ul.ach li{font-size:14px;line-height:1.22;padding-left:12px;color:#000;text-align:justify}
+    li::before{content:"\2022";background:none;width:auto;height:auto;left:1px;top:0;border-radius:0;color:#000}
+    ul.ach li b{color:#000;font-weight:700}
+    .earlier{font-size:14px;color:#000;margin:4px 0 0}.earlier b{color:#000}
+    .edu{margin:4px 0}
+    .edu .jh .co{font-size:14px}
+    a{color:#000}
+  }
+
+  ul.roles li b,ul.edu-list li b{color:var(--ink);font-weight:600}
+  ul.roles li i{font-style:italic}
+  ul.edu-list li{text-align:left}
+  @media print{ul.roles li b,ul.edu-list li b{color:#000;font-weight:700}ul.edu-list li{text-align:left}}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="back" href="index.html">&larr; Portfolio</a>
+      <a class="btn pri" href="YanNgouen_Board_Bio.pdf" download>&#8595; Download PDF</a>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1 class="name">Yan Ngouen</h1>
+    <div class="headline">Chief Operating Officer · COO / CEO-level operator · P&amp;L, governance &amp; transformation · healthcare, education, real estate</div>
+    <div class="contact">Dubai, UAE &nbsp;|&nbsp; +971 58 872 3184 &nbsp;|&nbsp; <a href="mailto:yan@ngouen.com">yan@ngouen.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/yan-ngouen/">linkedin.com/in/yan-ngouen</a> &nbsp;|&nbsp; <a href="https://ngouen.com/">ngouen.com</a></div>
+
+    <h2 class="sec" id="biography">Board biography</h2>
+    <p class="lead">Yan Ngouen is Chief Operating Officer of Rem House, a Dubai design-and-build company. He has held CEO and COO mandates in healthcare, education and real estate, in the UAE and internationally, and brings to a board the view of an executive who has built the controls boards rely on: management accounts, cash forecasting, unit economics, KPI scorecards and board packs. He has led four clinic M&amp;A transactions end to end, taken an AED 240M+ healthcare and education portfolio to board go/no-go decisions and structured an AED 204.8M project-finance facility for a cultural institution. Clinician by training; LSE Executive MSc in Health Economics, Policy and Management; MBA with Distinction, Frankfurt School; TRIUM Global Executive MBA (NYU Stern, LSE, HEC Paris) in progress.</p>
+
+    <h2 class="sec" id="board">Board &amp; advisory roles</h2>
+    <div class="job">
+      <div class="jh"><span class="co">UMED, medical university (postgraduate &amp; digital health)</span><span class="loc"></span></div>
+      <div class="jh2"><span class="ti">Strategic Advisor to the Board</span><span class="dt">2024 – Present</span></div>
+      <ul>
+        <li>Advises the executive team on growth strategy and digital-health education; designed and launched seven postgraduate programmes; built the financial model and M&amp;A roadmap for a five-year expansion plan.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="jh"><span class="co">Heritage museum</span><span class="loc">Dubai, UAE</span></div>
+      <div class="jh2"><span class="ti">Investment case &amp; capital raise</span><span class="dt">2025 – Present</span></div>
+      <ul>
+        <li>Leading the investment case and capital raise for a museum anchored by a ~AED 1.0B collection: AED 204.8M project-finance facility structured; equity and governance structure; ~70-page business plan with 5-year IRR / NPV, scenario and Monte Carlo analysis.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="executive">Executive leadership</h2>
+    <ul class="roles">
+      <li><b>Rem House (Top Rem House Contracting LLC), Dubai</b> — <i>Chief Operating Officer</i>, Sep 2026 – Present. Premium residential design &amp; build (~AED 30M revenue, 24 live projects, ~200 staff), full operating authority: management accounts, a 13-week cash forecast, per-project unit economics and a board pack built within three months.</li>
+      <li><b>QUBE Development (LSR Group subsidiary), Dubai</b> — <i>Director of Special Projects</i>, Apr 2025 – May 2026. Real estate developer; reported to the CEO and Board. Investment cases (IRR / NPV, Monte Carlo) behind board go/no-go decisions on an AED 240M+ healthcare and education portfolio; JV governance framework (Haim Global) for board approval; later adviser to the founder on a cross-border M&amp;A transaction.</li>
+      <li><b>International rehabilitation group</b> — <i>Chief Executive Officer — Transformation (fixed-term mandate)</i>, Nov 2024 – May 2025. Multi-country network (5,000+ patients a year, 100+ staff): P&amp;L, cash-flow forecasting and clinical protocols rebuilt; market entry in Kazakhstan, the UAE, Russia and Ukraine.</li>
+      <li><b>Synergy University, Moscow</b> — <i>Chief Commercial Officer / COO</i>, Jun 2023 – Nov 2024. ~RUB 1B revenue, six business units, 150+ staff: ~40% revenue CAGR; four medical-clinic M&amp;A transactions led end to end.</li>
+      <li><b>Premium DHA-regulated dental clinic, Dubai</b> — <i>Chief Executive Officer, transformation mandate</i>, 2026. Operating model rebuilt in seven weeks: a 31-KPI Balanced Scorecard, 14 SOPs aligned to DHA / JCI / ISO 13485, a CAPA quality methodology and the JCI accreditation pathway.</li>
+    </ul>
+    <p class="earlier"><b>Earlier:</b> clinical and commercial leadership in rehabilitation, 2018 – 2023 (SportKlinika Plus, VC Zenit, RockTape).</p>
+
+    <h2 class="sec" id="expertise">Board-level expertise</h2>
+    <div class="comp"><b>Finance &amp; audit:</b>&nbsp; Management accounts and close · 13-week cash forecasting · budget approval · IFRS 15</div>
+    <div class="comp"><b>Strategy, M&amp;A &amp; capital:</b>&nbsp; M&amp;A and JV · due diligence and valuation · IRR / NPV / Monte Carlo · project finance</div>
+    <div class="comp"><b>Performance &amp; reporting:</b>&nbsp; Balanced Scorecard · KPI systems · board packs and dashboards</div>
+    <div class="comp"><b>Healthcare &amp; quality:</b>&nbsp; DHA / JCI / ISO 13485 · SOPs and CAPA · clinical governance · HTA (LSE thesis on the GCC)</div>
+    <div class="comp"><b>ESG &amp; impact:</b>&nbsp; SDG-aligned portfolios · governance and KPI systems that let ESG and SDG claims survive diligence</div>
+
+    <h2 class="sec" id="education">Education</h2>
+    <ul class="edu-list">
+      <li><b>TRIUM Global Executive MBA</b> (NYU Stern, LSE, HEC Paris) — 2026 – 2028, in progress; merit scholarship</li>
+      <li><b>Executive MSc Health Economics, Policy and Management</b> — LSE, 2024 – 2026</li>
+      <li><b>MBA, International Healthcare Management (Distinction)</b> — Frankfurt School, 2021 – 2023</li>
+      <li><b>MSc &amp; BSc, Rehabilitation Medicine (Valedictorian)</b> — Vincent Pol University, 2013 – 2021</li>
+    </ul>
+    <div class="comp ai"><b>Languages:</b><span>English (fluent) · Russian (native)</span></div>
+  </main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "acad017b5aa04ba5839b642329e89313"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

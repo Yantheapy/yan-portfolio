@@ -142,6 +142,9 @@ CONTACT = SEP.join([
 ])
 LANGUAGES = 'English (fluent) · Russian (native)'
 VISA = 'UAE residence via investor visa (self-sponsored); no employer sponsorship required'
+# Cloudflare Web Analytics (cookie-free); the same tag goes on every site page
+BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+          "data-cf-beacon='{\"token\": \"acad017b5aa04ba5839b642329e89313\"}'></script><!-- End Cloudflare Web Analytics -->")
 AWARDS = 'MedLeads All-Russian Healthcare Management Competition (winner) · Best Rehabilitation Department, St Petersburg'
 
 
@@ -344,22 +347,27 @@ TEMPLATE = """<!DOCTYPE html>
     <div class="comp ai"><b>Languages:</b><span>{languages}</span></div>
     <div class="comp ai"><b>Visa status:</b><span>{visa}</span></div>
   </main>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "acad017b5aa04ba5839b642329e89313"}}'></script><!-- End Cloudflare Web Analytics -->
+{beacon}
 </body>
 </html>
 """
 
-for fname, v in VARIANTS.items():
-    doc = TEMPLATE.format(
-        css=CSS, skin=SKINS[SKIN],
-        pdf=v['pdf'], headline=v['headline'], contact=CONTACT, profile=v['profile'],
-        achievements='\n'.join(f'      <li>{a}</li>' for a in v['achievements']),
-        competencies='\n'.join(f'    <div class="comp"><b>{k}:</b>&nbsp; {t}</div>' for k, t in v['competencies']),
-        rem=job(REM_COMPANY, 'Dubai, UAE', 'Chief Operating Officer', 'Sep 2026 – Present', REM_SCOPE, v['rem_bullets']),
-        qube=QUBE, symmetry=SYMMETRY, synergy=SYNERGY, zenith=ZENITH, sport=SPORT,
-        clinic=CLINIC, museum=MUSEUM, umed=UMED, earlier=EARLIER, education=EDUCATION,
-        awards=AWARDS, languages=LANGUAGES, visa=VISA,
-    )
-    with open(OUT_PREFIX + fname, 'w', encoding='utf-8') as f:
-        f.write(doc)
-    print(OUT_PREFIX + fname, len(doc), 'bytes', '| skin:', SKIN)
+def build():
+    for fname, v in VARIANTS.items():
+        doc = TEMPLATE.format(
+            css=CSS, skin=SKINS[SKIN],
+            pdf=v['pdf'], headline=v['headline'], contact=CONTACT, profile=v['profile'],
+            achievements='\n'.join(f'      <li>{a}</li>' for a in v['achievements']),
+            competencies='\n'.join(f'    <div class="comp"><b>{k}:</b>&nbsp; {t}</div>' for k, t in v['competencies']),
+            rem=job(REM_COMPANY, 'Dubai, UAE', 'Chief Operating Officer', 'Sep 2026 – Present', REM_SCOPE, v['rem_bullets']),
+            qube=QUBE, symmetry=SYMMETRY, synergy=SYNERGY, zenith=ZENITH, sport=SPORT,
+            clinic=CLINIC, museum=MUSEUM, umed=UMED, earlier=EARLIER, education=EDUCATION,
+            awards=AWARDS, languages=LANGUAGES, visa=VISA, beacon=BEACON,
+        )
+        with open(OUT_PREFIX + fname, 'w', encoding='utf-8') as f:
+            f.write(doc)
+        print(OUT_PREFIX + fname, len(doc), 'bytes', '| skin:', SKIN)
+
+
+if __name__ == '__main__':
+    build()
