@@ -224,7 +224,7 @@ EDUCATION = '\n'.join([
         'MSc &amp; BSc, Rehabilitation Medicine (Valedictorian)', '2013 – 2021', 'BSc 2013–2016 · MSc 2016–2021'),
 ])
 
-REM_SCOPE = '~AED 30M revenue · 24 live projects · ~200 staff · reports to the founder &amp; GM · full operating authority'
+REM_SCOPE = 'Reports to the founder &amp; GM · full operating authority'
 REM_COMPANY = 'Rem House (Top Rem House Contracting LLC), premium residential design &amp; build'
 
 # ---------- variants ----------
@@ -232,12 +232,12 @@ VARIANTS = {
     'cv.html': dict(
         pdf='YanNgouen_CV.pdf',
         headline='Chief Operating Officer · COO / CEO-level operator · P&amp;L, governance &amp; transformation · healthcare, education, real estate',
-        profile=('Chief Operating Officer of a founder-led Dubai design-and-build company (~AED 30M revenue, ~200 staff), '
+        profile=('Chief Operating Officer of a founder-led Dubai design-and-build company, '
                  'after CEO and COO mandates in healthcare and education: a multi-country rehabilitation network and a ~RUB 1B, six-unit university group. '
                  'Builds the management machinery of project-based, people-intensive businesses: P&amp;L and cash control, unit economics, '
                  'budgets and KPI systems, board reporting. Clinician by training; Executive MSc (LSE), MBA (Frankfurt School, Distinction), TRIUM Global EMBA in progress.'),
         achievements=[
-            '<b>Rem House, 2026:</b> management accounts, a 22-step close, a 13-week cash forecast and per-project unit economics built from zero within three months; a 20% minimum-margin rule approved by the founder.',
+            '<b>Rem House, 2026:</b> management accounts, a 22-step close, a 13-week cash forecast and per-project unit economics built from zero within three months; contract margin guardrails approved by the founder.',
             '<b>Synergy University:</b> ~40% revenue CAGR on ~RUB 1B across six business units and 150+ staff; four medical-clinic M&amp;A transactions led end to end.',
             '<b>Multi-country rehabilitation network:</b> P&amp;L, cash-flow forecasting and clinical protocols rebuilt under a fixed-term CEO transformation mandate: 5,000+ patients a year, 100+ staff.',
             '<b>Capital:</b> AED 240M+ healthcare and education portfolio structured for board go/no-go decisions; AED 1.0B+ collection turned into an investable institution with an AED 204.8M project-finance facility.',
@@ -250,9 +250,9 @@ VARIANTS = {
         ],
         rem_bullets=[
             'Built management accounts from zero: monthly P&amp;L by cost layer and product within five weeks; a 22-step close delivers the preliminary P&amp;L by day 10; project cost actuals weekly, not a month late.',
-            'Introduced a 13-week direct-method cash-flow forecast (weekly refresh) and a 14-week cash plan for banks: first visibility of the weekly funding need and the cash-gap week; basis of the 2027 budget.',
-            'Built per-project unit economics (margin after direct, labour and site costs); the findings set a 20% minimum margin on every contract and a 65%-of-sale-price procurement ceiling, approved by the founder.',
-            'Restored budget and reporting discipline: approved project budgets from 0 of 20 to 13; 2027 budget with 14 owned KPIs; CRM and accounting reconciled into one source of truth; role-based dashboard and board pack.',
+            'Introduced a 13-week direct-method cash-flow forecast (weekly refresh): first visibility of the weekly funding need; basis of the 2027 budget.',
+            'Built per-project unit economics (margin after direct, labour and site costs); the findings set a minimum contract margin and a procurement ceiling, approved by the founder.',
+            'Put budget and reporting discipline in place: approved budgets on live projects; 2027 budget with 14 owned KPIs; CRM and accounting reconciled into one source of truth; role-based dashboard and board pack.',
         ],
     ),
     'cv-healthcare.html': dict(
@@ -260,7 +260,7 @@ VARIANTS = {
         headline='Healthcare &amp; education executive · COO / CEO-level operator · capital, governance &amp; operations',
         profile=('Healthcare and education executive, clinician by training: CEO and COO mandates across a multi-country rehabilitation network, '
                  'a ~RUB 1B six-unit university group and DHA-regulated clinics; four clinic M&amp;A transactions led end to end; governance built to DHA / JCI / ISO 13485. '
-                 'Currently COO of a founder-led Dubai design-and-build company (~AED 30M revenue, ~200 staff), applying the same operating system '
+                 'Currently COO of a founder-led Dubai design-and-build company, applying the same operating system '
                  '(P&amp;L and cash control, unit economics, KPI governance) outside healthcare. Executive MSc (LSE), MBA (Frankfurt School, Distinction), TRIUM Global EMBA in progress.'),
         achievements=[
             '<b>Synergy University:</b> ~40% revenue CAGR on ~RUB 1B across six business units and 150+ staff; four medical-clinic M&amp;A transactions led end to end.',
@@ -276,8 +276,8 @@ VARIANTS = {
         ],
         rem_bullets=[
             'Built the management accounts from zero (monthly P&amp;L by cost layer and product; a 22-step close delivering the preliminary P&amp;L by day 10) and a 13-week cash-flow forecast: the first view of the weekly funding need.',
-            'Introduced unit economics per project; the findings set a 20% minimum margin on every contract and a procurement ceiling of 65% of sale price, approved by the founder.',
-            'Restored budget discipline (approved project budgets from 0 of 20 to 13), built the 2027 budget with 14 owned KPIs and reconciled CRM and accounting into one source of truth with a role-based dashboard.',
+            'Introduced unit economics per project; the findings set a minimum contract margin and a procurement ceiling, approved by the founder.',
+            'Put budget discipline in place (approved budgets on live projects), built the 2027 budget with 14 owned KPIs and reconciled CRM and accounting into one source of truth with a role-based dashboard.',
         ],
     ),
 }

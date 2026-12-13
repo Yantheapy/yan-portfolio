@@ -43,7 +43,7 @@ def role(org, title, dates, text):
 EXECUTIVE = '\n'.join([
     '    <ul class="roles">',
     role('Rem House (Top Rem House Contracting LLC), Dubai', 'Chief Operating Officer', 'Sep 2026 – Present',
-         'Premium residential design &amp; build (~AED 30M revenue, 24 live projects, ~200 staff), full operating authority: '
+         'Premium residential design &amp; build, full operating authority: '
          'management accounts, a 13-week cash forecast, per-project unit economics and a board pack built within three months.'),
     role('QUBE Development (LSR Group subsidiary), Dubai', 'Director of Special Projects', 'Apr 2025 – May 2026',
          'Real estate developer; reported to the CEO and Board. Investment cases (IRR / NPV, Monte Carlo) behind board '
