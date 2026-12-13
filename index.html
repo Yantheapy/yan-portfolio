@@ -214,6 +214,28 @@
   @media(max-width:860px){.ev-grid{grid-template-columns:1fr}.chart svg{max-width:100%}}
   @media(max-width:720px){.ev{padding:14px}.kpi .v{font-size:20px}.scn{width:100%}.scn button{flex:1;padding:8px 6px}.block p{font-size:14.5px}}
   @media(max-width:600px){.chart{display:none}.kpis{gap:8px}}
+  /* phone: each case shows title, context, challenge, outcomes and the model link; the rest opens with "Details" */
+  .case-more{display:none}
+  @media screen and (max-width:720px){
+    .js .case{display:flex;flex-direction:column}
+    .js .case .blocks{display:contents}
+    .js .case .block{margin-top:12px}
+    .js .case .tag{order:1}.js .case h3{order:2}.js .case .ctx{order:3;margin-bottom:0}
+    .js .case .block:nth-child(1){order:4}
+    .js .case .outcome{order:5}
+    .js .case .case-actions{order:6}
+    .js .case .case-more{order:7;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:600 14px/1.2 'Inter',sans-serif;cursor:pointer}
+    .js .case .case-more::after{content:"\2193";font-size:13px;color:var(--muted)}
+    .js .case.open .case-more::after{content:"\2191"}
+    .js .case .block:nth-child(2){order:8}
+    .js .case .block:nth-child(3){order:9}
+    .js .case .ev{order:10}
+    .js .case details.hood{order:11}
+    .js .case:not(.open) .block:nth-child(n+2),
+    .js .case:not(.open) .ev,
+    .js .case:not(.open) details.hood,
+    .js .case:not(.open) .case-actions .hint{display:none}
+  }
 
   /* PULL QUOTES */
   .quotewrap{padding:52px 0;border-bottom:1px solid var(--line)}
@@ -311,7 +333,7 @@
     <div class="metrics" role="group" aria-label="Key figures">
       <div class="metric"><div class="num">4</div><div class="lbl">M&amp;A deals closed end-to-end</div><div class="sub">private university group · as CCO</div></div>
       <div class="metric"><div class="num">~40%</div><div class="lbl">revenue CAGR</div><div class="sub">same group · M&amp;A-led growth</div></div>
-      <div class="metric"><div class="num">AED 240M+</div><div class="lbl">investment programme taken to a board go/no-go</div><div class="sub">UAE healthcare &amp; education developer</div></div>
+      <div class="metric"><div class="num">AED 240M+</div><div class="lbl">investment programme taken to a board go/no-go</div><div class="sub">UAE real estate developer</div></div>
       <div class="metric"><div class="num">AED 1.0B+</div><div class="lbl">collection structured into an investable institution</div><div class="sub">Dubai cultural institution · capital raise</div></div>
     </div>
 
@@ -320,9 +342,9 @@
       <p class="sec-sub">Four mandates where capital, governance and operations had to work as one system. Each has a live model or platform behind it; figures are the models' own, shared with the owners' permission.</p>
 
       <article class="case" id="case-clinic">
-        <div class="tag">Investment decision · UAE healthcare developer</div>
+        <div class="tag">Investment decision · UAE real estate developer</div>
         <h3>A board go/no-go on a multi-year clinic programme</h3>
-        <div class="ctx">Director of Special Projects, UAE healthcare &amp; education developer · AED 240M+ development portfolio · 2025–26</div>
+        <div class="ctx">Director of Special Projects, UAE real estate developer · AED 240M+ healthcare &amp; education portfolio · 2025–26</div>
         <div class="blocks">
           <div class="block"><div class="k">Challenge</div><p>The board needed a defensible go/no-go on a multi-year clinic investment — not a static spreadsheet only one person could read.</p></div>
           <div class="block"><div class="k">What I did</div><p>Built the investment case as a live parametric model: six drivers, three scenarios, NPV / IRR / payback, Monte-Carlo and sensitivity, investor-vs-founder returns — and turned it into a web tool the board could use in the room.</p></div>
@@ -493,7 +515,7 @@
         <figure class="quote">
           <span class="mark" aria-hidden="true">“</span>
           <blockquote><p>His talent for translating complex data into actionable strategy, combined with deep domain fluency across healthcare, education and ESG innovation, distinguishes him as a truly versatile and forward-thinking leader.</p></blockquote>
-          <figcaption class="by"><b>Chief Executive Officer</b> · UAE healthcare &amp; education developer, AED 240M+ portfolio</figcaption>
+          <figcaption class="by"><b>Chief Executive Officer</b> · UAE real estate developer</figcaption>
         </figure>
       </div>
     </section>
@@ -605,6 +627,25 @@
       });
     });
   }
+})();
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var cases = document.querySelectorAll('#work .case');
+  Array.prototype.forEach.call(cases, function(c){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'case-more';
+    b.setAttribute('aria-expanded', 'false');
+    b.textContent = 'Details';
+    b.addEventListener('click', function(){
+      var open = c.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'Hide details' : 'Details';
+    });
+    c.appendChild(b);
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "acad017b5aa04ba5839b642329e89313"}'></script><!-- End Cloudflare Web Analytics -->
