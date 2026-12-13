@@ -250,11 +250,6 @@
   @media(max-width:720px){.quotewrap{padding:40px 0}.quote p{font-size:16.5px}}
 
   /* HOW I WORK */
-  .caps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .cap{padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
-  .cap h3{font-size:17px;margin-bottom:6px;color:var(--ink)}
-  .cap p{font-size:14.5px;color:var(--muted)}
-  @media(max-width:720px){.caps{grid-template-columns:1fr}}
   .aside-link{margin-top:18px;font-size:14px;color:var(--muted)}
   .aside-link a,.contact .email a,footer a{text-decoration:underline;text-underline-offset:3px}
 
@@ -298,7 +293,6 @@
       <nav class="navlinks" id="navlinks" aria-label="Section navigation">
         <a href="#work">Work</a>
         <a href="#background">Background</a>
-        <a href="#how">How I work</a>
         <a href="#contact">Contact</a>
         <a class="navcta" href="YanNgouen_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       </nav>
@@ -339,7 +333,7 @@
 
     <section id="work" class="sec">
       <div class="sec-head"><h2>Selected work</h2></div>
-      <p class="sec-sub">Four mandates where capital, governance and operations had to work as one system. Each has a live model or platform behind it; figures are the models' own, shared with the owners' permission.</p>
+      <p class="sec-sub">Four mandates where capital, governance and operations had to work as one system. The clinic and museum cases have live models you can open; their figures are the models' own, shared with the owners' permission.</p>
 
       <article class="case" id="case-clinic">
         <div class="tag">Investment decision · UAE real estate developer</div>
@@ -526,20 +520,9 @@
       <div class="triad">
         <div class="tcard"><div class="th">Clinical</div><p>MSc &amp; BSc in Rehabilitation Medicine and 10+ years inside clinical operations: I know how care is actually delivered — by teams, with patients, under real operating constraints.</p></div>
         <div class="tcard"><div class="th">Business</div><p>MBA, Frankfurt School (Distinction); MSc Health Economics, Policy and Management, LSE; TRIUM Global Executive MBA (NYU Stern / LSE / HEC Paris), 2026–28: financial, strategic and policy discipline for board-level decisions.</p></div>
-        <div class="tcard"><div class="th">Systems</div><p>I build the decision systems myself — financial models, dashboards, operating platforms — so the numbers a board sees are the numbers the floor runs on.</p></div>
+        <div class="tcard"><div class="th">Systems</div><p>I build the decision systems myself, with AI-assisted development — financial models, dashboards, operating platforms — so the numbers a board sees are the numbers the floor runs on.</p></div>
       </div>
       <p class="aside-link"><b>Board &amp; advisory:</b> Strategic Advisor to the Board, UMED — private medical university and college group, 7,000+ students · 2024–present. Earlier: Medical Education Director, RockTape (Europe &amp; Mediterranean); Head of Rehabilitation, VC Zenit.</p>
-    </section>
-
-    <section id="how" class="sec">
-      <div class="sec-head"><h2>How I work</h2></div>
-      <p class="sec-sub">Every model, scorecard and platform I build becomes the shared source of truth where stakeholders coordinate: strategy cascades into budgets and action, results flow back up.</p>
-      <div class="caps">
-        <div class="cap"><h3>Operator first</h3><p>P&amp;L ownership, unit economics and multi-site operations across the UAE, Europe and CIS. I run the business, not just advise it.</p></div>
-        <div class="cap"><h3>Investment-grade thinking</h3><p>Feasibility, financial models, M&amp;A and JV structuring: business cases a board can act on.</p></div>
-        <div class="cap"><h3>Builds the system</h3><p>Governance, KPI scorecards, SOPs and the digital tooling that makes growth repeatable and measurable.</p></div>
-        <div class="cap"><h3>Hands-on with the tools</h3><p>I specify and ship the models, dashboards and platforms myself, with AI-assisted development — so the board's numbers and the floor's numbers are the same numbers.</p></div>
-      </div>
       <p class="aside-link">Also on this site: an operating-architecture reference for fixed-price fit-out contractors, EN / RU — <a href="operating-architecture/fit-out/" target="_blank" rel="noopener">open the reference →</a></p>
     </section>
 
@@ -582,7 +565,7 @@
   /* ---- nav active section ---- */
   var navmap = {};
   document.querySelectorAll('.navlinks a[href^="#"]').forEach(function(a){ navmap[a.getAttribute('href').slice(1)] = a; });
-  var secs = ['work','background','how','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var secs = ['work','background','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
   if('IntersectionObserver' in window){
     var navIO = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
