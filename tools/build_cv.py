@@ -344,6 +344,7 @@ TEMPLATE = """<!DOCTYPE html>
     <div class="comp ai"><b>Languages:</b><span>{languages}</span></div>
     <div class="comp ai"><b>Visa status:</b><span>{visa}</span></div>
   </main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "acad017b5aa04ba5839b642329e89313"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """
