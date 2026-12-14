@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Arisha Medical Clinic — financial model · Yan Ngouen</title>
+  <title>Arisha Medical Clinic: financial model · Yan Ngouen</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="stylesheet" href="../assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=20260920-01">
+  <link rel="stylesheet" href="style.css?v=20261214-01">
 </head>
 <body>
 <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
@@ -16,7 +16,7 @@
   <div class="header-inner">
     <a class="portfolio-back" href="../index.html">← Yan Ngouen · Portfolio</a>
     <div class="logo-area">
-      <div class="logo-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="url(#lg)"/><path d="M9 18l5-10 5 10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg></div>
+      <div class="logo-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#B84A14"/><path d="M9 18l5-10 5 10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#E0B341"/><stop offset="1" stop-color="#B84A14"/></linearGradient></defs></svg></div>
       <div><h1 id="projectTitle">Arisha Medical Clinic</h1><div class="subtitle" id="projectSubtitle">Financial model · March 2026 · shared with the project owner's permission</div></div>
     </div>
     <div class="project-switcher" id="projectSwitcher" role="group" aria-label="Project selector">
@@ -120,12 +120,12 @@
           <span class="panel-group-chevron" aria-hidden="true">⌄</span>
         </button>
         <div class="panel-group-body live-metrics">
-          <div class="lm-row"><span>NPV</span><span id="lm-npv" class="lm-val">—</span></div>
-          <div class="lm-row"><span>10Y IRR</span><span id="lm-irr" class="lm-val">—</span></div>
-          <div class="lm-row"><span id="lm-ebitda-label">Y1-Y10 EBITDA</span><span id="lm-ebitda" class="lm-val">—</span></div>
-          <div class="lm-row"><span>Payback</span><span id="lm-payback" class="lm-val">—</span></div>
-          <div class="lm-row"><span>Exit EV (5Y)</span><span id="lm-exitEV" class="lm-val">—</span></div>
-          <div class="lm-row"><span>MOIC (5Y)</span><span id="lm-moic" class="lm-val">—</span></div>
+          <div class="lm-row"><span>NPV</span><span id="lm-npv" class="lm-val">–</span></div>
+          <div class="lm-row"><span>10Y IRR</span><span id="lm-irr" class="lm-val">–</span></div>
+          <div class="lm-row"><span id="lm-ebitda-label">Y1-Y10 EBITDA</span><span id="lm-ebitda" class="lm-val">–</span></div>
+          <div class="lm-row"><span>Payback</span><span id="lm-payback" class="lm-val">–</span></div>
+          <div class="lm-row"><span>Exit EV (5Y)</span><span id="lm-exitEV" class="lm-val">–</span></div>
+          <div class="lm-row"><span>MOIC (5Y)</span><span id="lm-moic" class="lm-val">–</span></div>
         </div>
       </section>
     </div>
@@ -392,7 +392,7 @@
           <div class="chart-container"><canvas id="chart-mc-npv"></canvas></div>
           <div class="chart-container"><canvas id="chart-mc-irr"></canvas></div>
         </div>
-        <div class="mc-legend" id="mcLegend">NPV Distribution (left) · 5Y IRR Distribution (right) · <span style="color:#f43f5e">Red</span> = below threshold</div>
+        <div class="mc-legend" id="mcLegend">NPV Distribution (left) · 5Y IRR Distribution (right) · <span style="color:#CB375E">Red</span> = below threshold</div>
         <div class="mc-assumptions" id="mcAssumptions"></div>
       </div>
     </section>
@@ -400,7 +400,7 @@
     <!-- RISKS -->
     <section class="dashboard-section" id="section-risks">
       <div class="risk-grid" data-animate>
-        <div class="risk-card risk-medium"><span class="risk-level">MEDIUM</span><h3>Concentration Risk</h3><p id="riskConcentrationText">Revenue-sharing @ 40% — крупнейший cost.</p><div class="risk-mitigation" id="riskConcentrationMitigation">Стандартный рыночный rate, low switching cost</div></div>
+        <div class="risk-card risk-medium"><span class="risk-level">MEDIUM</span><h3>Concentration Risk</h3><p id="riskConcentrationText">Revenue-sharing @ 40%: крупнейший cost.</p><div class="risk-mitigation" id="riskConcentrationMitigation">Стандартный рыночный rate, low switching cost</div></div>
         <div class="risk-card risk-medium"><span class="risk-level">MEDIUM</span><h3>Utilization Ceiling</h3><p>Model saturates at 84% by Y7+. Space limits FTE.</p><div class="risk-mitigation" id="riskUtilizationMitigation">Рост после Y7 только через price increases</div></div>
         <div class="risk-card risk-low"><span class="risk-level">LOW</span><h3>Y1 Cash Requirement</h3><p id="riskCashText">Y1 EBITDA: -322K. Total need = 6.57M.</p><div class="risk-mitigation" id="riskCashMitigation">Working capital buffer 337K is already included in the capex plan.</div></div>
         <div class="risk-card risk-low"><span class="risk-level">LOW</span><h3>Dubai Market</h3><p>Summer seasonality -33% traffic.</p><div class="risk-mitigation" id="riskDubaiMitigation">Модель учитывает seasonality</div></div>
@@ -444,12 +444,12 @@
 /* Portfolio build is English-only: pin the language on every load, so a visitor who
    once chose RU on another build does not carry it back in from localStorage. */
 try{localStorage.setItem('arishaDashboard.language','"en"');}catch(e){}</script>
-<script src="dashboard.js?v=20260920-01"></script>
+<script src="dashboard.js?v=20261214-01"></script>
 
 <!-- DROP ZONE OVERLAY -->
 <div class="drop-overlay" id="dropOverlay">
   <div class="drop-content">
-    <div class="drop-icon" aria-hidden="true"><svg width="72" height="72" viewBox="0 0 72 72" fill="none"><rect x="10" y="12" width="52" height="48" rx="6" stroke="#a5b4fc" stroke-width="3"/><path d="M10 26h52M27 12v48M10 40h52" stroke="#a5b4fc" stroke-width="3"/></svg></div>
+    <div class="drop-icon" aria-hidden="true"><svg width="72" height="72" viewBox="0 0 72 72" fill="none"><rect x="10" y="12" width="52" height="48" rx="6" stroke="#E0B341" stroke-width="3"/><path d="M10 26h52M27 12v48M10 40h52" stroke="#E0B341" stroke-width="3"/></svg></div>
     <div class="drop-title">Drop Excel here</div>
     <div class="drop-sub" id="dropOverlayHint">Arisha_Enhanced_V3.xlsx</div>
   </div>

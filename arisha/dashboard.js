@@ -67,7 +67,7 @@ const I18N={
     scenarioMetric:'Метрика',
     scenarioDelta:'Δ Разница',
     scenarioPaybackBase:'4.0 лет',
-    scenarioPaybackCompact:'—',
+    scenarioPaybackCompact:'–',
     scenarioPaybackDelta:'требуется пересчёт',
     revenueSection:'Доходность и прибыльность (10 лет)',
     chartAbsolute:'Абсолют',
@@ -81,7 +81,7 @@ const I18N={
     avgCheckDept:'Средний чек по департаменту {label}',
     irrByExit:'IRR по Exit Multiple',
     exitScenarios:'Сценарии Exit',
-    riskConcentrationText:'Revenue-sharing @ 40% — крупнейший cost.',
+    riskConcentrationText:'Revenue-sharing @ 40%: крупнейший cost.',
     riskConcentrationMitigation:'Стандартный рыночный rate, low switching cost',
     riskUtilizationMitigation:'Рост после Y7 только через price increases',
     riskDubaiMitigation:'Модель учитывает seasonality',
@@ -116,7 +116,7 @@ const I18N={
     monthlyDrilldownTitle:'Monthly Drill-down (Year 1)',
     monthlyDrilldownNote:'Помесячные данные показаны для Y1. Для Y2/Y3 используется линейная оценка.',
     equityCompareTableTitle:'Equity vs Revenue Share',
-    mcLegendHtml:'NPV Distribution (слева) · 5Y IRR Distribution (справа) · <span style="color:#f43f5e">Красный</span> = ниже порога',
+    mcLegendHtml:'NPV Distribution (слева) · 5Y IRR Distribution (справа) · <span style="color:#F06A86">Красный</span> = ниже порога',
     scenarioNamePlaceholder:'Название сценария',
     saveCurrent:'Сохранить текущий',
     clearAll:'Очистить',
@@ -156,7 +156,7 @@ const I18N={
     scenarioMetric:'Metric',
     scenarioDelta:'Δ Difference',
     scenarioPaybackBase:'4.0 yrs',
-    scenarioPaybackCompact:'—',
+    scenarioPaybackCompact:'–',
     scenarioPaybackDelta:'recalc required',
     revenueSection:'Revenue & Profitability (10Y)',
     chartAbsolute:'Absolute',
@@ -205,7 +205,7 @@ const I18N={
     monthlyDrilldownTitle:'Monthly Drill-down (Year 1)',
     monthlyDrilldownNote:'Monthly data shown for Year 1. Y2/Y3 estimated via linear distribution.',
     equityCompareTableTitle:'Equity vs Revenue Share',
-    mcLegendHtml:'NPV Distribution (left) · 5Y IRR Distribution (right) · <span style="color:#f43f5e">Red</span> = below threshold',
+    mcLegendHtml:'NPV Distribution (left) · 5Y IRR Distribution (right) · <span style="color:#F06A86">Red</span> = below threshold',
     scenarioNamePlaceholder:'Scenario name',
     saveCurrent:'Save current',
     clearAll:'Clear all',
@@ -281,7 +281,7 @@ const DEFAULT_CAPEX_BREAKDOWN = {
   ],
   amounts:[204600,2604000,610000,270000,490000,60000,350000,212000,120000,770000,100000,132000,336600,312960],
   life:[0,7,7,7,7,7,7,7,7,0,0,0,0,0],
-  colors:['#ec4899','#6366f1','#22d3ee','#3b82f6','#10b981','#14b8a6','#f59e0b','#8b5cf6','#a855f7','#64748b','#f97316','#fb7185','#f43f5e','#94a3b8']
+  colors:['#CF67B4','#C39227','#008AA0','#7E9AE5','#37B671','#4E9E8C','#D67620','#9C8AD9','#7F5FBB','#7D879C','#E39B57','#E58A8F','#CB375E','#A9B2C6']
 };
 
 /* ===== BASE DATA (immutable) ===== */
@@ -345,7 +345,7 @@ const BASE = {
   capexLife:DEFAULT_CAPEX_BREAKDOWN.life.slice(),
   capexColors:DEFAULT_CAPEX_BREAKDOWN.colors.slice(),
   services:['Physio Clinic','Dental Clinic','Polyclinic','Cosmetology','Wellness Packages'],
-  serviceColors:['#6366f1','#22d3ee','#10b981','#f59e0b','#a855f7'],
+  serviceColors:['#C39227','#008AA0','#37B671','#D67620','#7F5FBB'],
   serviceRevenue:[
     [4349400,7153536,10192565.760000002,11819845.939200003,13554683.191296,15884620.293734403,18339786.91788473,19073378.39460012,19836313.530384123,20629766.071599487],
     [1173000,1888224,2680204.8000000003,3152543.8464,3573449.957376001,4214242.323333121,4690284.537760974,4877895.919271413,5073011.75604227,5275932.226283961],
@@ -743,7 +743,7 @@ function localizeDurationText(value){
     .replace(/мес/g,tr('monthsUnit'));
 }
 function formatDateTimeLocalized(value){
-  if(!value)return '—';
+  if(!value)return '–';
   return new Date(value).toLocaleString(currentLanguage==='ru'?'ru-RU':'en-GB',{hour12:false});
 }
 function setPlaceholder(id,value){
@@ -767,7 +767,7 @@ function getWinnerLabel(value){
   if(value==='Equity')return tr('modeEquity');
   if(value==='Revenue Share')return tr('modeRevenueShare');
   if(value==='Tie')return currentLanguage==='ru'?'Паритет':'Tie';
-  return value||'—';
+  return value||'–';
 }
 function getLocalizedActualsStatus(){
   if(importAudit.actualSheets?.length){
@@ -779,7 +779,7 @@ function getLocalizedActualsStatus(){
   if(!normalized||normalized.includes('awaiting'))return currentLanguage==='ru'?'Ожидается маппинг факта':'Awaiting actuals mapping';
   if(normalized.includes('no actuals connected'))return currentLanguage==='ru'?'Факт не подключен':'No actuals connected';
   if(normalized.includes('no actuals sheet detected'))return currentLanguage==='ru'?'В workbook не найден лист факта':'No actuals sheet detected in workbook';
-  return importAudit.actualsStatus||'—';
+  return importAudit.actualsStatus||'–';
 }
 function getMonteCarloProfileLabel(profileKey=monteCarloProfile){
   return localizeProjectValue(MC_PROFILES[profileKey]?.label)||profileKey;
@@ -1012,7 +1012,7 @@ function describeModelSource(){
 }
 function updateProjectBranding(){
   const project=getProjectConfig();
-  document.title=`${project.title} — financial model · Yan Ngouen`;
+  document.title=`${project.title}: financial model · Yan Ngouen`;
   const titleEl=document.getElementById('projectTitle');
   const subtitleEl=document.getElementById('projectSubtitle');
   const benchmarkTitle=document.getElementById('benchmarkTitle');
@@ -1286,7 +1286,7 @@ function percentileFromSorted(sorted,p){
   return sorted[idx];
 }
 function formatProb(value){
-  if(!Number.isFinite(value))return'—';
+  if(!Number.isFinite(value))return'–';
   const pctValue=value*100;
   return pctValue>=10?pctValue.toFixed(0)+'%':pctValue.toFixed(1)+'%';
 }
@@ -1402,20 +1402,20 @@ function assessWorkbookTemplate(wb,filename='Workbook'){
 const REDUCED_MOTION=window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ===== CHART.JS DEFAULTS ===== */
-Chart.defaults.color='#94a3b8';
+Chart.defaults.color='#A9B2C6';
 Chart.defaults.font.family="'Inter',sans-serif";
-Chart.defaults.font.size=11;
+Chart.defaults.font.size=12;
 if(REDUCED_MOTION.matches)Chart.defaults.animation=false;
 Chart.defaults.plugins.legend.labels.usePointStyle=true;
 Chart.defaults.plugins.legend.labels.pointStyleWidth=7;
-Chart.defaults.plugins.tooltip.backgroundColor='rgba(17,24,39,.95)';
-Chart.defaults.plugins.tooltip.borderColor='rgba(99,102,241,.3)';
+Chart.defaults.plugins.tooltip.backgroundColor='rgba(24,33,58,.95)';
+Chart.defaults.plugins.tooltip.borderColor='rgba(195,146,39,.3)';
 Chart.defaults.plugins.tooltip.borderWidth=1;
 Chart.defaults.plugins.tooltip.cornerRadius=8;
 Chart.defaults.plugins.tooltip.padding=8;
 Chart.defaults.scale.grid.color='rgba(255,255,255,.04)';
 Chart.defaults.scale.border.color='rgba(255,255,255,.06)';
-const C={indigo:'#6366f1',purple:'#a855f7',cyan:'#22d3ee',emerald:'#10b981',amber:'#f59e0b',rose:'#f43f5e',blue:'#3b82f6',gray:'#64748b'};
+const C={indigo:'#C39227',purple:'#7F5FBB',cyan:'#008AA0',emerald:'#37B671',amber:'#D67620',rose:'#CB375E',blue:'#7E9AE5',gray:'#7D879C'};
 
 /* ===== CHARTS REGISTRY ===== */
 const charts={};
@@ -1461,11 +1461,11 @@ function updateKPIs(){
   const y1PatientEconomics=getPatientAcquisitionSnapshot('0');
   const baselineLtvCac=Number(BASE.paModel?.ltvCac?.[0])||0;
   const kpiLtvCac=isBaseScenarioActive()&&baselineLtvCac>0?baselineLtvCac:y1PatientEconomics.ltvCac;
-  setText('kpi-ltvCac',kpiLtvCac?`${kpiLtvCac.toFixed(1)}×`:'—');
+  setText('kpi-ltvCac',kpiLtvCac?`${kpiLtvCac.toFixed(1)}×`:'–');
   const breakevenMonth=getOperationalBreakevenMonth();
   setText('kpi-operationalBreakeven',breakevenMonth
     ? (currentLanguage==='ru'?`Месяц ${breakevenMonth} (Y1)`:`Month ${breakevenMonth} (Y1)`)
-    : '—');
+    : '–');
   const verdict=document.getElementById('verdictText');
   if(verdict){
     verdict.innerHTML=currentLanguage==='ru'
@@ -1841,17 +1841,17 @@ function initOverviewCharts(){
       maintainAspectRatio:false,
       cutout:'62%',
       plugins:{
-        legend:{position:'right',labels:{font:{size:9},padding:4}},
+        legend:{position:'right',maxWidth:360,labels:{font:{size:12},padding:4}},
         tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${fmtCx(ctx.raw)}`}}
       }
     }
   });
   const px=document.getElementById('chart-patients').getContext('2d');
-  charts.patients=new Chart(px,{type:'bar',data:{labels:BASE.patientYears,datasets:[{label:'Unique Patients',data:patientSeries.patientsShort,backgroundColor:'rgba(99,102,241,.5)',borderRadius:4,order:2},{label:'Annual Visits',data:patientSeries.visitsShort,type:'line',borderColor:C.cyan,backgroundColor:'transparent',pointBackgroundColor:C.cyan,pointRadius:3,borderWidth:2,tension:.4,yAxisID:'y1',order:1}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,title:{display:true,text:'Patients'}},y1:{position:'right',beginAtZero:true,grid:{display:false}}}}});
+  charts.patients=new Chart(px,{type:'bar',data:{labels:BASE.patientYears,datasets:[{label:'Unique Patients',data:patientSeries.patientsShort,backgroundColor:'rgba(195,146,39,.85)',borderRadius:4,order:2},{label:'Annual Visits',data:patientSeries.visitsShort,type:'line',borderColor:C.cyan,backgroundColor:'transparent',pointBackgroundColor:C.cyan,pointRadius:3,borderWidth:2,tension:.4,yAxisID:'y1',order:1}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,title:{display:true,text:'Patients'}},y1:{position:'right',beginAtZero:true,grid:{display:false}}}}});
   const cohx=document.getElementById('chart-cohort').getContext('2d');
-  charts.cohort=new Chart(cohx,{type:'line',data:{labels:BASE.years,datasets:[{label:'Marketing',data:patientSeries.marketing,backgroundColor:'rgba(239,68,68,.3)',borderColor:C.rose,fill:true,pointRadius:2,borderWidth:1.5,tension:.3},{label:'Walk-in',data:patientSeries.walkin,backgroundColor:'rgba(245,158,11,.3)',borderColor:C.amber,fill:true,pointRadius:2,borderWidth:1.5,tension:.3},{label:'Referral',data:patientSeries.referral,backgroundColor:'rgba(16,185,129,.3)',borderColor:C.emerald,fill:true,pointRadius:2,borderWidth:1.5,tension:.3},{label:'Retained',data:patientSeries.retained,backgroundColor:'rgba(99,102,241,.35)',borderColor:C.indigo,fill:true,pointRadius:2,borderWidth:1.5,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index'},scales:{y:{stacked:true,beginAtZero:true}}}});
+  charts.cohort=new Chart(cohx,{type:'line',data:{labels:BASE.years,datasets:[{label:'Marketing',data:patientSeries.marketing,backgroundColor:'rgba(203,55,94,.3)',borderColor:C.rose,fill:true,pointRadius:2,borderWidth:1.5,tension:.3},{label:'Walk-in',data:patientSeries.walkin,backgroundColor:'rgba(214,118,32,.3)',borderColor:C.amber,fill:true,pointRadius:2,borderWidth:1.5,tension:.3},{label:'Referral',data:patientSeries.referral,backgroundColor:'rgba(55,182,113,.3)',borderColor:C.emerald,fill:true,pointRadius:2,borderWidth:1.5,tension:.3},{label:'Retained',data:patientSeries.retained,backgroundColor:'rgba(232,236,243,.10)',borderColor:C.indigo,fill:true,pointRadius:2,borderWidth:1.5,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index'},scales:{y:{stacked:true,beginAtZero:true}}}});
   const ux=document.getElementById('chart-util').getContext('2d');
-  charts.util=new Chart(ux,{type:'bar',data:{labels:BASE.years,datasets:[{label:'Capacity',data:BASE.capacity,backgroundColor:'rgba(99,102,241,.25)',borderRadius:3,order:2},{label:'Visits',data:patientSeries.visits,backgroundColor:'rgba(168,85,247,.3)',borderRadius:3,order:1},{label:'Util %',data:patientSeries.util,type:'line',borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:patientSeries.util.map(v=>v>80?C.rose:v>60?C.amber:C.emerald),pointRadius:3,borderWidth:2,tension:.3,yAxisID:'y1',order:0}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{beginAtZero:true,ticks:{callback:v=>fmt(v)}},y1:{position:'right',beginAtZero:true,max:100,grid:{display:false}}}}});
+  charts.util=new Chart(ux,{type:'bar',data:{labels:BASE.years,datasets:[{label:'Capacity',data:BASE.capacity,backgroundColor:'rgba(232,236,243,.14)',borderRadius:3,order:2},{label:'Visits',data:patientSeries.visits,backgroundColor:'rgba(127,95,187,.3)',borderRadius:3,order:1},{label:'Util %',data:patientSeries.util,type:'line',borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:patientSeries.util.map(v=>v>80?C.rose:v>60?C.amber:C.emerald),pointRadius:3,borderWidth:2,tension:.3,yAxisID:'y1',order:0}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{beginAtZero:true,ticks:{callback:v=>fmt(v)}},y1:{position:'right',beginAtZero:true,max:100,grid:{display:false}}}}});
   initBenchmarks();
 }
 function updateOverviewCharts(){
@@ -1918,16 +1918,16 @@ function initRevenueCharts(){
   const adjEM=BASE.plIdx.map(i=>fmtM(ADJ.ebitda[i]));
   const adjNM=BASE.plIdx.map(i=>fmtM(ADJ.netProfit[i]));
   const rx=document.getElementById('chart-revenue').getContext('2d');
-  charts.revenue=new Chart(rx,{type:'bar',data:{labels:BASE.plYears,datasets:[{label:'Revenue(M)',data:BASE.plIdx.map(i=>ADJ.revenue[i]/1e6),backgroundColor:'rgba(99,102,241,.5)',borderRadius:5},{label:'EBITDA(M)',data:BASE.plIdx.map(i=>ADJ.ebitda[i]/1e6),backgroundColor:'rgba(16,185,129,.5)',borderRadius:5},{label:'Net Profit(M)',data:BASE.plIdx.map(i=>ADJ.netProfit[i]/1e6),type:'line',borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:C.amber,pointRadius:4,borderWidth:2,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:'AED (M)'}}}}});
+  charts.revenue=new Chart(rx,{type:'bar',data:{labels:BASE.plYears,datasets:[{label:'Revenue(M)',data:BASE.plIdx.map(i=>ADJ.revenue[i]/1e6),backgroundColor:'rgba(195,146,39,.85)',borderRadius:5},{label:'EBITDA(M)',data:BASE.plIdx.map(i=>ADJ.ebitda[i]/1e6),backgroundColor:'rgba(55,182,113,.85)',borderRadius:5},{label:'Net Profit(M)',data:BASE.plIdx.map(i=>ADJ.netProfit[i]/1e6),type:'line',borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:C.amber,pointRadius:4,borderWidth:2,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:'AED (M)'}}}}});
   document.querySelectorAll('[data-chart]').forEach(t=>{
     if(t.dataset.bound)return;
     t.addEventListener('click',()=>{
     t.closest('.chart-tabs')?.querySelectorAll('[data-chart]').forEach(b=>b.classList.remove('active'));t.classList.add('active');
     if(t.dataset.chart==='revenue-margin'){
-      charts.revenue.data.datasets=[{label:'EBITDA %',data:BASE.plIdx.map(i=>ADJ.margins[i]*100),borderColor:C.emerald,backgroundColor:'rgba(16,185,129,.1)',fill:true,type:'line',pointRadius:4,borderWidth:2,tension:.3},{label:'NP %',data:BASE.plIdx.map(i=>(ADJ.netProfit[i]/ADJ.revenue[i])*100),borderColor:C.amber,backgroundColor:'rgba(245,158,11,.1)',fill:true,type:'line',pointRadius:4,borderWidth:2,tension:.3}];
+      charts.revenue.data.datasets=[{label:'EBITDA %',data:BASE.plIdx.map(i=>ADJ.margins[i]*100),borderColor:C.emerald,backgroundColor:'rgba(55,182,113,.1)',fill:true,type:'line',pointRadius:4,borderWidth:2,tension:.3},{label:'NP %',data:BASE.plIdx.map(i=>(ADJ.netProfit[i]/ADJ.revenue[i])*100),borderColor:C.amber,backgroundColor:'rgba(214,118,32,.1)',fill:true,type:'line',pointRadius:4,borderWidth:2,tension:.3}];
       charts.revenue.options.scales.y.title.text='%';
     }else{
-      charts.revenue.data.datasets=[{label:'Revenue(M)',data:BASE.plIdx.map(i=>ADJ.revenue[i]/1e6),backgroundColor:'rgba(99,102,241,.5)',borderRadius:5},{label:'EBITDA(M)',data:BASE.plIdx.map(i=>ADJ.ebitda[i]/1e6),backgroundColor:'rgba(16,185,129,.5)',borderRadius:5},{label:'Net Profit(M)',data:BASE.plIdx.map(i=>ADJ.netProfit[i]/1e6),type:'line',borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:C.amber,pointRadius:4,borderWidth:2,tension:.3}];
+      charts.revenue.data.datasets=[{label:'Revenue(M)',data:BASE.plIdx.map(i=>ADJ.revenue[i]/1e6),backgroundColor:'rgba(195,146,39,.85)',borderRadius:5},{label:'EBITDA(M)',data:BASE.plIdx.map(i=>ADJ.ebitda[i]/1e6),backgroundColor:'rgba(55,182,113,.85)',borderRadius:5},{label:'Net Profit(M)',data:BASE.plIdx.map(i=>ADJ.netProfit[i]/1e6),type:'line',borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:C.amber,pointRadius:4,borderWidth:2,tension:.3}];
       charts.revenue.options.scales.y.title.text='AED (M)';
     }
     charts.revenue.update('active');
@@ -1937,10 +1937,10 @@ function initRevenueCharts(){
   // Cost doughnut
   const pl=getCurrentPLBreakdown(getRevenueFocusYear());
   const cx=document.getElementById('chart-costs').getContext('2d');
-  charts.costs=new Chart(cx,{type:'doughnut',data:{labels:['COGS + OpEx','Provider Compensation','EBITDA'],datasets:[{data:[pl.otherOpex,pl.revShare,pl.ebitda],backgroundColor:['rgba(139,92,246,.6)',C.rose,C.emerald],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'right',labels:{font:{size:9}}},tooltip:{callbacks:{label:c=>{const raw=Number(c.raw)||0;const total=(c.dataset.data||[]).reduce((sum,val)=>sum+(Number(val)||0),0);const share=total>0?raw/total*100:0;return`${c.label}: ${fmtCx(raw)} ${cxLabel()} (${share.toFixed(1)}%)`;}}}}}});
+  charts.costs=new Chart(cx,{type:'doughnut',data:{labels:['COGS + OpEx','Provider Compensation','EBITDA'],datasets:[{data:[pl.otherOpex,pl.revShare,pl.ebitda],backgroundColor:['rgba(156,138,217,.85)',C.rose,C.emerald],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'right',labels:{font:{size:12}}},tooltip:{callbacks:{label:c=>{const raw=Number(c.raw)||0;const total=(c.dataset.data||[]).reduce((sum,val)=>sum+(Number(val)||0),0);const share=total>0?raw/total*100:0;return`${c.label}: ${fmtCx(raw)} ${cxLabel()} (${share.toFixed(1)}%)`;}}}}}});
   // Monthly
   const mx=document.getElementById('chart-monthly').getContext('2d');
-  charts.monthly=new Chart(mx,{type:'bar',data:{labels:BASE.months,datasets:[{label:'Revenue',data:BASE.mRev,backgroundColor:'rgba(99,102,241,.4)',borderRadius:3},{label:'EBITDA',data:BASE.mEbitda,type:'line',segment:{borderColor:ctx=>ctx.p0.parsed.y<0&&ctx.p1.parsed.y<0?C.rose:ctx.p0.parsed.y>=0&&ctx.p1.parsed.y>=0?C.emerald:C.amber},pointBackgroundColor:BASE.mEbitda.map(v=>v>=0?C.emerald:C.rose),pointRadius:3,borderWidth:2,tension:.3,fill:false}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{ticks:{callback:v=>fmt(v)}}}}});
+  charts.monthly=new Chart(mx,{type:'bar',data:{labels:BASE.months,datasets:[{label:'Revenue',data:BASE.mRev,backgroundColor:'rgba(195,146,39,.85)',borderRadius:3},{label:'EBITDA',data:BASE.mEbitda,type:'line',segment:{borderColor:ctx=>ctx.p0.parsed.y<0&&ctx.p1.parsed.y<0?C.rose:ctx.p0.parsed.y>=0&&ctx.p1.parsed.y>=0?C.emerald:C.amber},pointBackgroundColor:BASE.mEbitda.map(v=>v>=0?C.emerald:C.rose),pointRadius:3,borderWidth:2,tension:.3,fill:false}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{ticks:{callback:v=>fmt(v)}}}}});
   // Waterfall
   buildWaterfall();
   initPLTable();
@@ -2047,7 +2047,7 @@ function buildWaterfall(){
   let run=0;
   const barData=vals.map((v,i)=>{if(isTotal[i]){run=v;return[0,v];}const s=run;run+=v;return v<0?[run,s]:[s,run];});
   const wx=document.getElementById('chart-waterfall').getContext('2d');
-  charts.waterfall=new Chart(wx,{type:'bar',data:{labels,datasets:[{data:barData,backgroundColor:vals.map((v,i)=>isTotal[i]?'rgba(99,102,241,.5)':v<0?'rgba(244,63,94,.35)':'rgba(16,185,129,.4)'),borderColor:vals.map((v,i)=>isTotal[i]?C.indigo:v<0?C.rose:C.emerald),borderWidth:1,borderRadius:3,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>fmtCx(v)}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(vals[c.dataIndex]>=0?'+':'')+Math.round(cx(vals[c.dataIndex])).toLocaleString()+' '+cxLabel()}}}}});
+  charts.waterfall=new Chart(wx,{type:'bar',data:{labels,datasets:[{data:barData,backgroundColor:vals.map((v,i)=>isTotal[i]?'rgba(195,146,39,.85)':v<0?'rgba(203,55,94,.35)':'rgba(55,182,113,.4)'),borderColor:vals.map((v,i)=>isTotal[i]?C.indigo:v<0?C.rose:C.emerald),borderWidth:1,borderRadius:3,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>fmtCx(v)}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(vals[c.dataIndex]>=0?'+':'')+Math.round(cx(vals[c.dataIndex])).toLocaleString()+' '+cxLabel()}}}}});
 }
 function updateRevenueCharts(){
   if(!charts.revenue)return;
@@ -2137,15 +2137,15 @@ function initCashflowCharts(){
     return;
   }
   const cfx=document.getElementById('chart-cashflow').getContext('2d');
-  charts.cashflow=new Chart(cfx,{type:'line',data:{labels:['Y0',...BASE.years],datasets:[{label:'Cumulative CF',data:ADJ.cumCF,borderColor:C.indigo,backgroundColor:'rgba(99,102,241,.12)',fill:true,pointRadius:4,pointBackgroundColor:ADJ.cumCF.map(v=>v>=0?C.emerald:C.rose),borderWidth:2.5,tension:.3},{label:`Discounted CF @ ${STATE.wacc}% WACC`,data:ADJ.discCumCF,borderColor:C.amber,backgroundColor:'transparent',borderDash:[6,4],pointRadius:3,pointBackgroundColor:C.amber,borderWidth:2,tension:.3},{label:'Annual CF',data:ADJ.cf,type:'bar',backgroundColor:ADJ.cf.map(v=>v>=0?'rgba(16,185,129,.35)':'rgba(244,63,94,.35)'),borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{ticks:{callback:v=>fmt(v)}}}},plugins:[{id:'pbLine',afterDraw(ch){const yS=ch.scales.y;const y0=yS.getPixelForValue(0);ch.ctx.save();ch.ctx.setLineDash([6,4]);ch.ctx.strokeStyle='rgba(255,255,255,.12)';ch.ctx.lineWidth=1;ch.ctx.beginPath();ch.ctx.moveTo(ch.chartArea.left,y0);ch.ctx.lineTo(ch.chartArea.right,y0);ch.ctx.stroke();ch.ctx.restore();}}]});
+  charts.cashflow=new Chart(cfx,{type:'line',data:{labels:['Y0',...BASE.years],datasets:[{label:'Cumulative CF',data:ADJ.cumCF,borderColor:C.indigo,backgroundColor:'rgba(232,236,243,.07)',fill:true,pointRadius:4,pointBackgroundColor:ADJ.cumCF.map(v=>v>=0?C.emerald:C.rose),borderWidth:2.5,tension:.3},{label:`Discounted CF @ ${STATE.wacc}% WACC`,data:ADJ.discCumCF,borderColor:C.amber,backgroundColor:'transparent',borderDash:[6,4],pointRadius:3,pointBackgroundColor:C.amber,borderWidth:2,tension:.3},{label:'Annual CF',data:ADJ.cf,type:'bar',backgroundColor:ADJ.cf.map(v=>v>=0?'rgba(55,182,113,.35)':'rgba(203,55,94,.35)'),borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{ticks:{callback:v=>fmt(v)}}}},plugins:[{id:'pbLine',afterDraw(ch){const yS=ch.scales.y;const y0=yS.getPixelForValue(0);ch.ctx.save();ch.ctx.setLineDash([6,4]);ch.ctx.strokeStyle='rgba(255,255,255,.12)';ch.ctx.lineWidth=1;ch.ctx.beginPath();ch.ctx.moveTo(ch.chartArea.left,y0);ch.ctx.lineTo(ch.chartArea.right,y0);ch.ctx.stroke();ch.ctx.restore();}}]});
   // Exit
   const ex5=ADJ.ebitda[4]*STATE.exitMult/1e6;
   const exx=document.getElementById('chart-exit').getContext('2d');
-  charts.exit=new Chart(exx,{type:'bar',data:{labels:['Y3','Y5','Y7','Y10'],datasets:[{label:'EBITDA(M)',data:[ADJ.ebitda[2]/1e6,ADJ.ebitda[4]/1e6,ADJ.ebitda[6]/1e6,ADJ.ebitda[9]/1e6],backgroundColor:'rgba(99,102,241,.5)',borderRadius:3},{label:'EV(M)',data:[ADJ.ebitda[2]*STATE.exitMult/1e6,ADJ.ebitda[4]*STATE.exitMult/1e6,ADJ.ebitda[6]*STATE.exitMult/1e6,ADJ.ebitda[9]*STATE.exitMult/1e6],backgroundColor:'rgba(168,85,247,.5)',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{beginAtZero:true,title:{display:true,text:'AED (M)'}}}}});
+  charts.exit=new Chart(exx,{type:'bar',data:{labels:['Y3','Y5','Y7','Y10'],datasets:[{label:'EBITDA(M)',data:[ADJ.ebitda[2]/1e6,ADJ.ebitda[4]/1e6,ADJ.ebitda[6]/1e6,ADJ.ebitda[9]/1e6],backgroundColor:'rgba(195,146,39,.85)',borderRadius:3},{label:'EV(M)',data:[ADJ.ebitda[2]*STATE.exitMult/1e6,ADJ.ebitda[4]*STATE.exitMult/1e6,ADJ.ebitda[6]*STATE.exitMult/1e6,ADJ.ebitda[9]*STATE.exitMult/1e6],backgroundColor:'rgba(127,95,187,.85)',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{beginAtZero:true,title:{display:true,text:'AED (M)'}}}}});
   // IRR Radar
   const irr3=calcExitIRR(3);const irr5a=calcExitIRR(5);const irr7=calcExitIRR(7);
   const rrx=document.getElementById('chart-irr-radar').getContext('2d');
-  charts.irrRadar=new Chart(rrx,{type:'radar',data:{labels:['Y3','Y5','Y7'],datasets:[{label:STATE.exitMult+'× Multiple',data:[irr3*100,irr5a*100,irr7*100],borderColor:C.indigo,backgroundColor:'rgba(99,102,241,.1)',pointRadius:4,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,angleLines:{color:'rgba(255,255,255,.06)'},grid:{color:'rgba(255,255,255,.06)'}}}}});
+  charts.irrRadar=new Chart(rrx,{type:'radar',data:{labels:['Y3','Y5','Y7'],datasets:[{label:STATE.exitMult+'× Multiple',data:[irr3*100,irr5a*100,irr7*100],borderColor:C.indigo,backgroundColor:'rgba(232,236,243,.07)',pointRadius:4,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,angleLines:{color:'rgba(255,255,255,.06)'},grid:{color:'rgba(255,255,255,.06)'}}}}});
   initExitTable();
   initFundingBridgeChart();
   initEquityChart();
@@ -2177,7 +2177,7 @@ function buildDcfWaterfall(){
       labels,
       datasets:[{
         data:barData,
-        backgroundColor:vals.map((v,i)=>isTotal[i]?'rgba(99,102,241,.5)':v<0?'rgba(244,63,94,.35)':'rgba(16,185,129,.4)'),
+        backgroundColor:vals.map((v,i)=>isTotal[i]?'rgba(195,146,39,.85)':v<0?'rgba(203,55,94,.35)':'rgba(55,182,113,.4)'),
         borderColor:vals.map((v,i)=>isTotal[i]?C.indigo:v<0?C.rose:C.emerald),
         borderWidth:1,
         borderRadius:3,
@@ -2213,7 +2213,7 @@ function updateCashflowCharts(){
   charts.cashflow.data.datasets[1].data=ADJ.discCumCF;
   charts.cashflow.data.datasets[1].label=`Discounted CF @ ${STATE.wacc}% WACC`;
   charts.cashflow.data.datasets[2].data=ADJ.cf;
-  charts.cashflow.data.datasets[2].backgroundColor=ADJ.cf.map(v=>v>=0?'rgba(16,185,129,.35)':'rgba(244,63,94,.35)');
+  charts.cashflow.data.datasets[2].backgroundColor=ADJ.cf.map(v=>v>=0?'rgba(55,182,113,.35)':'rgba(203,55,94,.35)');
   charts.cashflow.update('active');
   buildDcfWaterfall();
   if(charts.exit){
@@ -2224,7 +2224,7 @@ function updateCashflowCharts(){
   }
   if(charts.irrRadar){
     const irr3=calcExitIRR(3);const irr5a=calcExitIRR(5);const irr7=calcExitIRR(7);
-    charts.irrRadar.data.datasets=[{label:STATE.exitMult+'× Multiple',data:[irr3*100,irr5a*100,irr7*100],borderColor:C.indigo,backgroundColor:'rgba(99,102,241,.1)',pointRadius:4,borderWidth:2}];
+    charts.irrRadar.data.datasets=[{label:STATE.exitMult+'× Multiple',data:[irr3*100,irr5a*100,irr7*100],borderColor:C.indigo,backgroundColor:'rgba(195,146,39,.1)',pointRadius:4,borderWidth:2}];
     charts.irrRadar.update('active');
   }
   updateExitTable();
@@ -2239,7 +2239,7 @@ function initExitTable(){
     const y=yr-1;const ebitda=ADJ.ebitda[y];const ev=ebitda*STATE.exitMult;const net=calcCompanyNetExit(ev).net;
     const cfs=ADJ.cf.slice(0,yr+1);cfs[yr]+=net;const irr=calcIRR(cfs);
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td style="font-weight:700">Y${yr}</td><td>${fmtM(ebitda)}M</td><td>${fmtM(ev)}M</td><td>${fmtM(net)}M</td><td class="${irr>.3?'pos':''}">${isNaN(irr)?'—':pct(irr)}</td>`;
+    tr.innerHTML=`<td style="font-weight:700">Y${yr}</td><td>${fmtM(ebitda)}M</td><td>${fmtM(ev)}M</td><td>${fmtM(net)}M</td><td class="${irr>.3?'pos':''}">${isNaN(irr)?'–':pct(irr)}</td>`;
     tbody.appendChild(tr);
   });
 }
@@ -2261,11 +2261,11 @@ function calcSensitivityPoint({revenueFactor=0,opexFactor=0,staffFactor=0}={}){
 function getSensitivityPalette(values,baseIndex=3){
   const baseValue=values[baseIndex]??values[Math.floor(values.length/2)]??0;
   return values.map((value,index)=>{
-    if(index===baseIndex)return{bg:'rgba(99,102,241,.7)',border:C.indigo};
+    if(index===baseIndex)return{bg:'rgba(195,146,39,.7)',border:C.indigo};
     const ratio=baseValue!==0?value/baseValue:0;
-    if(ratio<0.82)return{bg:'rgba(244,63,94,.5)',border:C.rose};
-    if(ratio<0.95)return{bg:'rgba(245,158,11,.5)',border:C.amber};
-    return{bg:'rgba(16,185,129,.5)',border:C.emerald};
+    if(ratio<0.82)return{bg:'rgba(203,55,94,.85)',border:C.rose};
+    if(ratio<0.95)return{bg:'rgba(214,118,32,.85)',border:C.amber};
+    return{bg:'rgba(55,182,113,.85)',border:C.emerald};
   });
 }
 function calcStressVals(){
@@ -2405,7 +2405,7 @@ function initSensitivityCharts(){
   renderSensitivitySummary();
   
   const staffVals=calcStaffingVals();
-  const staffBg=staffVals.map(v=>v>=0?'rgba(16,185,129,.5)':'rgba(244,63,94,.45)');
+  const staffBg=staffVals.map(v=>v>=0?'rgba(55,182,113,.85)':'rgba(203,55,94,.85)');
   const staffBorder=staffVals.map(v=>v>=0?C.emerald:C.rose);
   
   charts.staffing=new Chart(document.getElementById('chart-staffing'),{
@@ -2467,7 +2467,7 @@ function updateSensitivityCharts(){
     const staffVals=calcStaffingVals();
     charts.staffing.data.datasets[0].data=staffVals;
     charts.staffing.data.datasets[0].label=`${anchor.yearLabel} EBITDA Δ`;
-    charts.staffing.data.datasets[0].backgroundColor=staffVals.map(v=>v>=0?'rgba(16,185,129,.5)':'rgba(244,63,94,.45)');
+    charts.staffing.data.datasets[0].backgroundColor=staffVals.map(v=>v>=0?'rgba(55,182,113,.85)':'rgba(203,55,94,.85)');
     charts.staffing.data.datasets[0].borderColor=staffVals.map(v=>v>=0?C.emerald:C.rose);
     charts.staffing.options.scales.x.title.text=cxLabel()+' M';
     charts.staffing.update('active');
@@ -2517,9 +2517,9 @@ function colorHeatmap(){
   const vals=Array.from(cells).map(c=>parseFloat(c.dataset.value));
   const mn=Math.min(...vals),mx=Math.max(...vals);
   cells.forEach(c=>{const v=parseFloat(c.dataset.value);const t=(v-mn)/(mx-mn);
-    const r=Math.round(244-t*200),g=Math.round(63+t*122),b=Math.round(94+t*37);
+    const r=Math.round(203-t*148),g=Math.round(55+t*127),b=Math.round(94+t*19);
     // Tinted cell background carries the signal; text stays light so every cell keeps ≥ 4.5:1 contrast.
-    c.style.backgroundColor=`rgba(${r},${g},${b},.32)`;c.style.color='#f1f5f9';
+    c.style.backgroundColor=`rgba(${r},${g},${b},.32)`;c.style.color='#E8ECF3';
   });
 }
 
@@ -2810,7 +2810,7 @@ function getPatientTrendChartState(){
       {type:'bar',label:trendLabels.referral,data:bars.referral,backgroundColor:buildTrendColorArray([16,185,129],selection,0.52),borderColor:buildTrendColorArray([16,185,129],selection,0.88,0.18),borderWidth:buildTrendNumericArray(selection,1,0),borderRadius:6,stack:'patients'},
       {type:'bar',label:trendLabels.walkin,data:bars.walkin,backgroundColor:buildTrendColorArray([245,158,11],selection,0.5),borderColor:buildTrendColorArray([245,158,11],selection,0.86,0.18),borderWidth:buildTrendNumericArray(selection,1,0),borderRadius:6,stack:'patients'},
       {type:'bar',label:trendLabels.paid,data:bars.paid,backgroundColor:buildTrendColorArray([34,211,238],selection,0.52),borderColor:buildTrendColorArray([34,211,238],selection,0.88,0.18),borderWidth:buildTrendNumericArray(selection,1,0),borderRadius:6,stack:'patients'},
-      {type:'line',label:lineAxis==='y'?y1Title:trendLabels.visits,data:lineData,borderColor:'rgba(168,85,247,.95)',backgroundColor:'transparent',pointBackgroundColor:buildTrendColorArray([168,85,247],selection,0.95,0.28),pointBorderColor:buildTrendColorArray([168,85,247],selection,1,0.35),pointRadius:buildTrendNumericArray(selection,3.5,2),pointHoverRadius:buildTrendNumericArray(selection,5,3),borderWidth:2.5,tension:.3,yAxisID:lineAxis}
+      {type:'line',label:lineAxis==='y'?y1Title:trendLabels.visits,data:lineData,borderColor:'rgba(127,95,187,.95)',backgroundColor:'transparent',pointBackgroundColor:buildTrendColorArray([168,85,247],selection,0.95,0.28),pointBorderColor:buildTrendColorArray([168,85,247],selection,1,0.35),pointRadius:buildTrendNumericArray(selection,3.5,2),pointHoverRadius:buildTrendNumericArray(selection,5,3),borderWidth:2.5,tension:.3,yAxisID:lineAxis}
     ]
   };
 }
@@ -2952,8 +2952,8 @@ function renderPatientAcquisitionModel(){
     {label:currentLanguage==='ru'?'Платный share (total)':'Paid Share (total)',value:(snapshot.paidShare*100).toFixed(1)+'%',tone:snapshot.paidShare<=0.25?'positive':'warning'},
     {label:currentLanguage==='ru'?'Маркетинговый бюджет':'Marketing Budget',value:fmtCx(snapshot.marketingBudget),tone:'warning'},
     {label:'Blended CAC',value:fmtCx(snapshot.blendedCAC),tone:snapshot.blendedCAC<=snapshot.avgRevenuePerPatient*0.4?'positive':'warning'},
-    {label:'LTV:CAC',value:snapshot.ltvCac?snapshot.ltvCac.toFixed(1)+'×':'—',tone:snapshot.ltvCac>=3?'positive':snapshot.ltvCac>=2?'warning':'negative'},
-    {label:currentLanguage==='ru'?'CAC Payback':'CAC Payback',value:snapshot.cacPayback?snapshot.cacPayback.toFixed(1)+' '+(currentLanguage==='ru'?'мес':'mo'):'—',tone:snapshot.cacPayback<=12?'positive':snapshot.cacPayback<=18?'warning':'negative'}
+    {label:'LTV:CAC',value:snapshot.ltvCac?snapshot.ltvCac.toFixed(1)+'×':'–',tone:snapshot.ltvCac>=3?'positive':snapshot.ltvCac>=2?'warning':'negative'},
+    {label:currentLanguage==='ru'?'CAC Payback':'CAC Payback',value:snapshot.cacPayback?snapshot.cacPayback.toFixed(1)+' '+(currentLanguage==='ru'?'мес':'mo'):'–',tone:snapshot.cacPayback<=12?'positive':snapshot.cacPayback<=18?'warning':'negative'}
   ];
   metrics.innerHTML=cards.map(card=>`<div class="module-metric-card ${card.tone||''}"><div class="module-metric-label">${card.label}</div><div class="module-metric-value">${card.value}</div></div>`).join('');
 
@@ -2980,7 +2980,7 @@ function renderPatientAcquisitionModel(){
       <td>${(row.share*100).toFixed(1)}%</td>
       <td>${fmtCount(row.visits)}</td>
       <td class="pos">${fmtCx(row.revenue)}</td>
-      <td>${row.cost>0?fmtCx(row.cost):'—'}</td>
+      <td>${row.cost>0?fmtCx(row.cost):'–'}</td>
       <td>${row.efficiency}</td>
     </tr>
   `).join('');
@@ -3023,8 +3023,8 @@ function renderPatientBaseBridge(){
     <td>${fmtCount(row.retained)}</td>
     <td class="${row.churn>0?'neg':''}">${fmtCount(row.churn)}</td>
     <td class="pos">${fmtCount(row.closing)}</td>
-    <td>${row.opening>0?(row.retentionRate*100).toFixed(1)+'%':'—'}</td>
-    <td>${row.opening>0?(row.churnRate*100).toFixed(1)+'%':'—'}</td>
+    <td>${row.opening>0?(row.retentionRate*100).toFixed(1)+'%':'–'}</td>
+    <td>${row.opening>0?(row.churnRate*100).toFixed(1)+'%':'–'}</td>
   </tr>`).join('');
 }
 function initPatientAcquisitionCharts(){
@@ -3048,10 +3048,10 @@ function initPatientAcquisitionCharts(){
       data:{
         labels:engineLabels,
         datasets:[
-          {label:'Retained',data:[snapshot.retained,snapshot.retainedVisits],backgroundColor:'rgba(99,102,241,.62)',borderRadius:6,borderSkipped:false},
-          {label:'Referral',data:[snapshot.referral,organicReferralVisits],backgroundColor:'rgba(16,185,129,.58)',borderRadius:6,borderSkipped:false},
-          {label:'Walk-in',data:[snapshot.walkin,organicWalkinVisits],backgroundColor:'rgba(245,158,11,.58)',borderRadius:6,borderSkipped:false},
-          {label:'Paid',data:[snapshot.marketing,snapshot.paidVisits],backgroundColor:'rgba(34,211,238,.58)',borderRadius:6,borderSkipped:false}
+          {label:'Retained',data:[snapshot.retained,snapshot.retainedVisits],backgroundColor:'rgba(195,146,39,.85)',borderRadius:6,borderSkipped:false},
+          {label:'Referral',data:[snapshot.referral,organicReferralVisits],backgroundColor:'rgba(55,182,113,.85)',borderRadius:6,borderSkipped:false},
+          {label:'Walk-in',data:[snapshot.walkin,organicWalkinVisits],backgroundColor:'rgba(214,118,32,.85)',borderRadius:6,borderSkipped:false},
+          {label:'Paid',data:[snapshot.marketing,snapshot.paidVisits],backgroundColor:'rgba(0,138,160,.85)',borderRadius:6,borderSkipped:false}
         ]
       },
       options:{
@@ -3100,7 +3100,7 @@ function initPatientAcquisitionCharts(){
       data:{
         labels:BASE.years,
         datasets:[
-          {label:'Blended CAC',data:series.blendedCAC.map(v=>cx(v)),backgroundColor:'rgba(99,102,241,.45)',borderColor:C.indigo,borderWidth:1,borderRadius:6,yAxisID:'y'},
+          {label:'Blended CAC',data:series.blendedCAC.map(v=>cx(v)),backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:6,yAxisID:'y'},
           {label:'Pure CAC',data:series.pureCAC.map(v=>cx(v)),type:'line',borderColor:C.cyan,backgroundColor:'transparent',pointBackgroundColor:C.cyan,pointRadius:3,borderWidth:2,tension:.3,yAxisID:'y'},
           {label:'CAC Payback (mo)',data:series.cacPayback,type:'line',borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:C.amber,pointRadius:3,borderWidth:2,tension:.3,yAxisID:'y1'}
         ]
@@ -3124,11 +3124,11 @@ function initPatientAcquisitionCharts(){
       data:{
         labels:patientBaseRows.map(row=>row.year),
         datasets:[
-          {type:'bar',label:'Retained',data:patientBaseRows.map(row=>row.retained),backgroundColor:'rgba(99,102,241,.58)',borderColor:C.indigo,borderWidth:1,borderRadius:5,stack:'flows'},
-          {type:'bar',label:'New Organic',data:patientBaseRows.map(row=>row.newOrganic),backgroundColor:'rgba(16,185,129,.55)',borderColor:C.emerald,borderWidth:1,borderRadius:5,stack:'flows'},
-          {type:'bar',label:'New Paid',data:patientBaseRows.map(row=>row.newPaid),backgroundColor:'rgba(34,211,238,.55)',borderColor:C.cyan,borderWidth:1,borderRadius:5,stack:'flows'},
-          {type:'bar',label:'Churned',data:patientBaseRows.map(row=>-row.churn),backgroundColor:'rgba(244,63,94,.4)',borderColor:C.rose,borderWidth:1,borderRadius:5,stack:'flows'},
-          {type:'line',label:'Opening Base',data:patientBaseRows.map(row=>row.opening),borderColor:'rgba(148,163,184,.9)',backgroundColor:'transparent',borderDash:[5,4],pointBackgroundColor:'rgba(148,163,184,.9)',pointRadius:2,borderWidth:2,tension:.25,yAxisID:'y'},
+          {type:'bar',label:'Retained',data:patientBaseRows.map(row=>row.retained),backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:5,stack:'flows'},
+          {type:'bar',label:'New Organic',data:patientBaseRows.map(row=>row.newOrganic),backgroundColor:'rgba(55,182,113,.85)',borderColor:C.emerald,borderWidth:1,borderRadius:5,stack:'flows'},
+          {type:'bar',label:'New Paid',data:patientBaseRows.map(row=>row.newPaid),backgroundColor:'rgba(0,138,160,.85)',borderColor:C.cyan,borderWidth:1,borderRadius:5,stack:'flows'},
+          {type:'bar',label:'Churned',data:patientBaseRows.map(row=>-row.churn),backgroundColor:'rgba(203,55,94,.4)',borderColor:C.rose,borderWidth:1,borderRadius:5,stack:'flows'},
+          {type:'line',label:'Opening Base',data:patientBaseRows.map(row=>row.opening),borderColor:'rgba(169,178,198,.9)',backgroundColor:'transparent',borderDash:[5,4],pointBackgroundColor:'rgba(169,178,198,.9)',pointRadius:2,borderWidth:2,tension:.25,yAxisID:'y'},
           {type:'line',label:'Closing Base',data:patientBaseRows.map(row=>row.closing),borderColor:C.amber,backgroundColor:'transparent',pointBackgroundColor:C.amber,pointRadius:3,borderWidth:2.5,tension:.25,yAxisID:'y'}
         ]
       },
@@ -3141,7 +3141,7 @@ function initPatientAcquisitionCharts(){
           y:{stacked:true,beginAtZero:true,ticks:{callback:v=>fmtCount(v)},title:{display:true,text:'Patients'}}
         },
         plugins:{
-          legend:{position:'bottom',labels:{font:{size:10},padding:8,usePointStyle:true}},
+          legend:{position:'bottom',labels:{font:{size:12},padding:8,usePointStyle:true}},
           tooltip:{callbacks:{label:ctx=>{
             const row=patientBaseRows[ctx.dataIndex];
             if(ctx.dataset.label==='Opening Base')return`Opening Base: ${fmtCount(row.opening)}`;
@@ -3220,7 +3220,7 @@ function renderActualVsPlan(){
   panel.innerHTML=`
     <div class="module-list">
       <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Источник факта':'Actual data source'}</span><span class="module-val ${hasActuals?'positive':'negative'}">${hasActuals?importAudit.actualSheets.join(', '):(currentLanguage==='ru'?'Не подключен':'Not connected')}</span></div>
-      <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Последний workbook':'Last workbook'}</span><span class="module-val">${importAudit.fileName||'—'}</span></div>
+      <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Последний workbook':'Last workbook'}</span><span class="module-val">${importAudit.fileName||'–'}</span></div>
       <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Импортировано':'Imported at'}</span><span class="module-val">${importedAt}</span></div>
       <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Статус':'Status'}</span><span class="module-val">${statusText}</span></div>
     </div>
@@ -3246,7 +3246,7 @@ function getFundingBridgeData(){
   const contingency=amountByOverviewLabel('Contingency');
   const raiseTarget=fitOut+preOpening+workingCapital+contingency;
   const operatingBurn=Math.max(...ADJ.cf.slice(1).map(v=>Math.max(-v,0)),0);
-  const breakevenMonth=getOperationalBreakevenMonth()||'—';
+  const breakevenMonth=getOperationalBreakevenMonth()||'–';
   return{
     labels:currentLanguage==='ru'
       ? ['Fit-out и оборудование','Pre-opening','Working capital','Contingency']
@@ -3255,7 +3255,7 @@ function getFundingBridgeData(){
     metrics:[
       {label:currentLanguage==='ru'?'Целевой раунд':'Raise target',value:fmtCx(raiseTarget),tone:'positive'},
       {label:currentLanguage==='ru'?'Операционный burn':'Operating burn',value:operatingBurn>0?fmtCx(operatingBurn):(currentLanguage==='ru'?'Без внешнего burn':'Self-funded'),tone:operatingBurn>0?'negative':'positive'},
-      {label:currentLanguage==='ru'?'Месяц breakeven':'Breakeven month',value:breakevenMonth==='—'?'—':'M'+breakevenMonth,tone:'positive'},
+      {label:currentLanguage==='ru'?'Месяц breakeven':'Breakeven month',value:breakevenMonth==='–'?'–':'M'+breakevenMonth,tone:'positive'},
       {label:currentLanguage==='ru'?'Payback':'Payback',value:formatPaybackValue(ADJ.payback),tone:ADJ.payback!==null&&ADJ.payback<5?'positive':'warning'}
     ]
   };
@@ -3436,12 +3436,12 @@ function getEquityModelSnapshot(){
   const annualCashYieldY3Equity=capital>0?(equityDividends[2]||0)/capital:0;
   const annualCashYieldY3RevShare=capital>0?(cappedSharePayments[2]||0)/capital:0;
   const winnerLabel=(a,b,higherBetter=true)=>{
-    if(a===null||b===null||Number.isNaN(a)||Number.isNaN(b))return'—';
+    if(a===null||b===null||Number.isNaN(a)||Number.isNaN(b))return'–';
     if(Math.abs(a-b)<1e-9)return'Tie';
     return higherBetter?(a>b?'Equity':'Revenue Share'):(a<b?'Equity':'Revenue Share');
   };
   const comparisonRows=[
-    {label:currentLanguage==='ru'?'Капитал инвестора':'Investor Capital',equity:capital,revenueShare:capital,winner:'—',fmt:'money'},
+    {label:currentLanguage==='ru'?'Капитал инвестора':'Investor Capital',equity:capital,revenueShare:capital,winner:'–',fmt:'money'},
     {label:currentLanguage==='ru'?'Доля инвестора':'Investor % Ownership',equity:equityStake,revenueShare:0,winner:'Equity',fmt:'pct'},
     {label:currentLanguage==='ru'?'Y3 annual cash yield':'Y3 Annual Cash Yield',equity:annualCashYieldY3Equity,revenueShare:annualCashYieldY3RevShare,winner:winnerLabel(annualCashYieldY3Equity,annualCashYieldY3RevShare,true),fmt:'pct'},
     {label:currentLanguage==='ru'?`Доход инвестора Y${exitYear}`:`Y${exitYear} Total Return`,equity:totalReturnSelected,revenueShare:revenueShareCumulative[exitYear],winner:winnerLabel(totalReturnSelected,revenueShareCumulative[exitYear],true),fmt:'money'},
@@ -3529,14 +3529,14 @@ function renderEquityModel(){
   const modeLabel=getReturnModeLabel(snap.state.returnMode);
   if(comparisonTitle)comparisonTitle.textContent=snap.state.returnMode==='compare'
     ? (currentLanguage==='ru'?`Сравнение доходности инвестора (Y${snap.exitYear} / Y10)`:`Investor Return Comparison (Y${snap.exitYear} / Y10)`)
-    : (currentLanguage==='ru'?`Investor Return — ${modeLabel} (Y${snap.exitYear} / Y10)`:`Investor Return — ${modeLabel} (Y${snap.exitYear} / Y10)`);
+    : (currentLanguage==='ru'?`Investor Return: ${modeLabel} (Y${snap.exitYear} / Y10)`:`Investor Return: ${modeLabel} (Y${snap.exitYear} / Y10)`);
   if(returnModeBadge)returnModeBadge.textContent=modeLabel;
   if(founderTitle)founderTitle.textContent=snap.state.returnMode==='compare'
     ? (currentLanguage==='ru'?`Сравнение доходности founder (Y${snap.exitYear} / Y10)`:`Founder Return Comparison (Y${snap.exitYear} / Y10)`)
-    : (currentLanguage==='ru'?`Founder Return — ${modeLabel} (Y${snap.exitYear} / Y10)`:`Founder Return — ${modeLabel} (Y${snap.exitYear} / Y10)`);
+    : (currentLanguage==='ru'?`Founder Return: ${modeLabel} (Y${snap.exitYear} / Y10)`:`Founder Return: ${modeLabel} (Y${snap.exitYear} / Y10)`);
   if(timelineTitle)timelineTitle.textContent=snap.state.returnMode==='compare'
     ? (currentLanguage==='ru'?'Таймлайн cash flow инвестора':'Investor Cash Flow Timeline')
-    : (currentLanguage==='ru'?`Таймлайн cash flow инвестора — ${modeLabel}`:`Investor Cash Flow Timeline — ${modeLabel}`);
+    : (currentLanguage==='ru'?`Таймлайн cash flow инвестора: ${modeLabel}`:`Investor Cash Flow Timeline: ${modeLabel}`);
   if(exitYearLabel)exitYearLabel.textContent=snap.state.returnMode==='revenue-share'
     ? (currentLanguage==='ru'?'Горизонт':'Horizon Year')
     : (currentLanguage==='ru'?'Год выхода / горизонт':'Exit / Horizon Year');
@@ -3585,7 +3585,7 @@ function renderEquityModel(){
     founderMetrics.innerHTML=founderCards.join('');
   }
   const fmtCell=(value,kind)=>{
-    if(value===null||value===undefined||Number.isNaN(value))return'—';
+    if(value===null||value===undefined||Number.isNaN(value))return'–';
     if(kind==='money')return fmtCx(value);
     if(kind==='pct')return pct(value);
     if(kind==='multiple')return value.toFixed(2)+'×';
@@ -3682,7 +3682,7 @@ function initFundingBridgeChart(){
       datasets:[{
         label:'AED',
         data:bridge.values,
-        backgroundColor:['rgba(99,102,241,.55)','rgba(34,211,238,.55)','rgba(245,158,11,.55)','rgba(168,85,247,.55)'],
+        backgroundColor:['rgba(195,146,39,.85)','rgba(0,138,160,.85)','rgba(214,118,32,.85)','rgba(127,95,187,.85)'],
         borderColor:[C.indigo,C.cyan,C.amber,C.purple],
         borderWidth:1,
         borderRadius:4,
@@ -3722,8 +3722,8 @@ function initEquityChart(){
   if(!el)return;
   const snap=getEquityModelSnapshot();
   const datasets=filterReturnModeDatasets(snap.state.returnMode,[
-    {mode:'equity',label:getReturnModeLabel('equity'),data:[snap.totalReturnSelected,snap.totalReturn10],backgroundColor:'rgba(99,102,241,.55)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
-    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:[snap.revenueShareCumulative[snap.exitYear],snap.revenueShareCumulative[10]],backgroundColor:'rgba(16,185,129,.45)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
+    {mode:'equity',label:getReturnModeLabel('equity'),data:[snap.totalReturnSelected,snap.totalReturn10],backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
+    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:[snap.revenueShareCumulative[snap.exitYear],snap.revenueShareCumulative[10]],backgroundColor:'rgba(55,182,113,.85)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
   ]);
   if(charts.equityProceeds){charts.equityProceeds.destroy();delete charts.equityProceeds;}
   charts.equityProceeds=new Chart(el,{
@@ -3747,8 +3747,8 @@ function updateEquityChart(){
     return;
   }
   const datasets=filterReturnModeDatasets(snap.state.returnMode,[
-    {mode:'equity',label:getReturnModeLabel('equity'),data:[snap.totalReturnSelected,snap.totalReturn10],backgroundColor:'rgba(99,102,241,.55)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
-    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:[snap.revenueShareCumulative[snap.exitYear],snap.revenueShareCumulative[10]],backgroundColor:'rgba(16,185,129,.45)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
+    {mode:'equity',label:getReturnModeLabel('equity'),data:[snap.totalReturnSelected,snap.totalReturn10],backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
+    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:[snap.revenueShareCumulative[snap.exitYear],snap.revenueShareCumulative[10]],backgroundColor:'rgba(55,182,113,.85)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
   ]);
   charts.equityProceeds.data.labels=[currentLanguage==='ru'?`Доход Y${snap.exitYear}`:`Y${snap.exitYear} Total Return`,currentLanguage==='ru'?'Доход 10Y':'10Y Total Return'];
   charts.equityProceeds.data.datasets=datasets;
@@ -3760,8 +3760,8 @@ function initFounderChart(){
   if(!el)return;
   const snap=getEquityModelSnapshot();
   const datasets=filterReturnModeDatasets(snap.state.returnMode,[
-    {mode:'equity',label:currentLanguage==='ru'?'Founder under Equity':'Founder under Equity',data:[snap.founderEquityReturnSelected,snap.founderEquityReturn10],backgroundColor:'rgba(99,102,241,.45)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
-    {mode:'revenue-share',label:currentLanguage==='ru'?'Founder under Revenue Share':'Founder under Revenue Share',data:[snap.founderRevShareReturnSelected,snap.founderRevShareReturn10],backgroundColor:'rgba(245,158,11,.45)',borderColor:C.amber,borderWidth:1,borderRadius:4}
+    {mode:'equity',label:currentLanguage==='ru'?'Founder under Equity':'Founder under Equity',data:[snap.founderEquityReturnSelected,snap.founderEquityReturn10],backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
+    {mode:'revenue-share',label:currentLanguage==='ru'?'Founder under Revenue Share':'Founder under Revenue Share',data:[snap.founderRevShareReturnSelected,snap.founderRevShareReturn10],backgroundColor:'rgba(214,118,32,.85)',borderColor:C.amber,borderWidth:1,borderRadius:4}
   ]);
   if(charts.founderProceeds){charts.founderProceeds.destroy();delete charts.founderProceeds;}
   charts.founderProceeds=new Chart(el,{
@@ -3783,8 +3783,8 @@ function updateFounderChart(){
   }
   charts.founderProceeds.data.labels=[currentLanguage==='ru'?`Доход founder Y${snap.exitYear}`:`Y${snap.exitYear} Founder Return`,currentLanguage==='ru'?'Доход founder 10Y':'10Y Founder Return'];
   charts.founderProceeds.data.datasets=filterReturnModeDatasets(snap.state.returnMode,[
-    {mode:'equity',label:currentLanguage==='ru'?'Founder under Equity':'Founder under Equity',data:[snap.founderEquityReturnSelected,snap.founderEquityReturn10],backgroundColor:'rgba(99,102,241,.45)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
-    {mode:'revenue-share',label:currentLanguage==='ru'?'Founder under Revenue Share':'Founder under Revenue Share',data:[snap.founderRevShareReturnSelected,snap.founderRevShareReturn10],backgroundColor:'rgba(245,158,11,.45)',borderColor:C.amber,borderWidth:1,borderRadius:4}
+    {mode:'equity',label:currentLanguage==='ru'?'Founder under Equity':'Founder under Equity',data:[snap.founderEquityReturnSelected,snap.founderEquityReturn10],backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
+    {mode:'revenue-share',label:currentLanguage==='ru'?'Founder under Revenue Share':'Founder under Revenue Share',data:[snap.founderRevShareReturnSelected,snap.founderRevShareReturn10],backgroundColor:'rgba(214,118,32,.85)',borderColor:C.amber,borderWidth:1,borderRadius:4}
   ]);
   charts.founderProceeds.options.scales.y.ticks.callback=v=>fmtCx(v);
   charts.founderProceeds.update('active');
@@ -3829,8 +3829,8 @@ function initInvestorTimelineChart(){
   const snap=getEquityModelSnapshot();
   const activeSeries=series[investorTimelineMode];
   const datasets=filterReturnModeDatasets(snap.state.returnMode,[
-    {mode:'equity',label:getReturnModeLabel('equity'),data:activeSeries.equity,backgroundColor:'rgba(99,102,241,.5)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
-    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:activeSeries.revenueShare,backgroundColor:'rgba(16,185,129,.42)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
+    {mode:'equity',label:getReturnModeLabel('equity'),data:activeSeries.equity,backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
+    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:activeSeries.revenueShare,backgroundColor:'rgba(55,182,113,.85)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
   ]);
   if(charts.investorTimeline){charts.investorTimeline.destroy();delete charts.investorTimeline;}
   charts.investorTimeline=new Chart(el,{
@@ -3859,8 +3859,8 @@ function updateInvestorTimelineChart(){
   }
   charts.investorTimeline.data.labels=series.labels;
   charts.investorTimeline.data.datasets=filterReturnModeDatasets(snap.state.returnMode,[
-    {mode:'equity',label:getReturnModeLabel('equity'),data:activeSeries.equity,backgroundColor:'rgba(99,102,241,.5)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
-    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:activeSeries.revenueShare,backgroundColor:'rgba(16,185,129,.42)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
+    {mode:'equity',label:getReturnModeLabel('equity'),data:activeSeries.equity,backgroundColor:'rgba(195,146,39,.85)',borderColor:C.indigo,borderWidth:1,borderRadius:4},
+    {mode:'revenue-share',label:getReturnModeLabel('revenue-share'),data:activeSeries.revenueShare,backgroundColor:'rgba(55,182,113,.85)',borderColor:C.emerald,borderWidth:1,borderRadius:4}
   ]);
   charts.investorTimeline.options.scales.y.ticks.callback=v=>fmtCx(v);
   charts.investorTimeline.update('active');
@@ -3896,8 +3896,8 @@ function initTornadoChart(){
     data:{
       labels:series.map(s=>s.label),
       datasets:[
-        {label:'Downside Δ NPV',data:series.map(s=>s.downside),backgroundColor:'rgba(244,63,94,.5)',borderColor:C.rose,borderWidth:1,borderRadius:4,barThickness:16},
-        {label:'Upside Δ NPV',data:series.map(s=>s.upside),backgroundColor:'rgba(16,185,129,.45)',borderColor:C.emerald,borderWidth:1,borderRadius:4,barThickness:16}
+        {label:'Downside Δ NPV',data:series.map(s=>s.downside),backgroundColor:'rgba(203,55,94,.85)',borderColor:C.rose,borderWidth:1,borderRadius:4,barThickness:16},
+        {label:'Upside Δ NPV',data:series.map(s=>s.upside),backgroundColor:'rgba(55,182,113,.85)',borderColor:C.emerald,borderWidth:1,borderRadius:4,barThickness:16}
       ]
     },
     options:{
@@ -4071,8 +4071,8 @@ function renderImportAudit(){
     <div class="module-callout ${sourceInfo.tone}">${sourceInfo.note}</div>
     <div class="module-list">
       <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Последний импортированный файл':'Last imported workbook'}</span><span class="module-val">${importAudit.fileName||(currentLanguage==='ru'?'Нет workbook':'No workbook')}</span></div>
-      <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Листы последнего импорта':'Detected sheets from last import'}</span><span class="module-val">${(importAudit.sheets||[]).join(', ')||'—'}</span></div>
-      <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Смаппленные поля':'Mapped fields'}</span><span class="module-val">${(importAudit.mappedMetrics||[]).join(', ')||'—'}</span></div>
+      <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Листы последнего импорта':'Detected sheets from last import'}</span><span class="module-val">${(importAudit.sheets||[]).join(', ')||'–'}</span></div>
+      <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Смаппленные поля':'Mapped fields'}</span><span class="module-val">${(importAudit.mappedMetrics||[]).join(', ')||'–'}</span></div>
       <div class="module-row"><span class="module-key">${currentLanguage==='ru'?'Готовность факта':'Actuals readiness'}</span><span class="module-val">${getLocalizedActualsStatus()}</span></div>
     </div>
   `;
@@ -4313,7 +4313,7 @@ function initCapexCharts(){
       scales:{
         y:{stacked:true,beginAtZero:true,ticks:{callback:v=>fmtCx(v)}}
       },
-      plugins:{legend:{position:'bottom',labels:{font:{size:9},padding:6,usePointStyle:true}},
+      plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:6,usePointStyle:true}},
         tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtCx(c.raw)+' '+cxLabel()}}}
     }
   });
@@ -4327,7 +4327,7 @@ function initCapexCharts(){
         label:'Net Book Value',
         data:nbv.map(v=>cx(v)),
         borderColor:C.cyan,
-        backgroundColor:'rgba(34,211,238,.15)',
+        backgroundColor:'rgba(0,138,160,.15)',
         fill:true,
         pointBackgroundColor:C.cyan,
         pointRadius:4,
@@ -4482,7 +4482,7 @@ function initRevenueMixCharts(){
     },
     options:{
       responsive:true,maintainAspectRatio:false,cutout:'62%',
-      plugins:{legend:{position:'right',labels:{font:{size:10},padding:6}},
+      plugins:{legend:{position:'right',labels:{font:{size:12},padding:6}},
         tooltip:{callbacks:{label:c=>c.label+': '+(Number(c.raw)||0).toFixed(1)+'%'}}}
     }
   });
@@ -4504,7 +4504,7 @@ function initRevenueMixCharts(){
       responsive:true,maintainAspectRatio:false,
       interaction:{mode:'index'},
       scales:{y:{stacked:true,max:100,ticks:{callback:v=>v+'%'}}},
-      plugins:{legend:{position:'bottom',labels:{font:{size:9},padding:6,usePointStyle:true}},
+      plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:6,usePointStyle:true}},
         tooltip:{callbacks:{label:c=>c.dataset.label+': '+(Number(c.raw)||0).toFixed(1)+'%'}}}
     }
   });
@@ -4621,7 +4621,7 @@ function renderMonthlyCharts(yearIdx){
     type:'bar',
     data:{
       labels:BASE.months,
-      datasets:[{label:'Revenue',data:data.rev.map(cx),backgroundColor:data.rev.map(v=>v>0?'rgba(99,102,241,.6)':'rgba(244,63,94,.5)'),borderRadius:4}]
+      datasets:[{label:'Revenue',data:data.rev.map(cx),backgroundColor:data.rev.map(v=>v>0?'rgba(195,146,39,.85)':'rgba(203,55,94,.85)'),borderRadius:4}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,
@@ -4633,7 +4633,7 @@ function renderMonthlyCharts(yearIdx){
     type:'bar',
     data:{
       labels:BASE.months,
-      datasets:[{label:'EBITDA',data:data.ebitda.map(cx),backgroundColor:data.ebitda.map(v=>v>=0?'rgba(16,185,129,.6)':'rgba(244,63,94,.5)'),borderRadius:4}]
+      datasets:[{label:'EBITDA',data:data.ebitda.map(cx),backgroundColor:data.ebitda.map(v=>v>=0?'rgba(55,182,113,.85)':'rgba(203,55,94,.85)'),borderRadius:4}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,
@@ -4673,15 +4673,15 @@ function initRatioCharts(){
     data:{
       labels:radarLabels,
       datasets:[
-        {label:'Y1',data:normalize(y1,100),borderColor:C.rose,backgroundColor:'rgba(244,63,94,.1)',pointBackgroundColor:C.rose,borderWidth:2},
-        {label:'Y5',data:normalize(y5,100),borderColor:C.indigo,backgroundColor:'rgba(99,102,241,.15)',pointBackgroundColor:C.indigo,borderWidth:2},
-        {label:'Y10',data:normalize(y10,100),borderColor:C.emerald,backgroundColor:'rgba(16,185,129,.1)',pointBackgroundColor:C.emerald,borderWidth:2}
+        {label:'Y1',data:normalize(y1,100),borderColor:C.rose,backgroundColor:'rgba(203,55,94,.1)',pointBackgroundColor:C.rose,borderWidth:2},
+        {label:'Y5',data:normalize(y5,100),borderColor:C.indigo,backgroundColor:'rgba(232,236,243,.08)',pointBackgroundColor:C.indigo,borderWidth:2},
+        {label:'Y10',data:normalize(y10,100),borderColor:C.emerald,backgroundColor:'rgba(55,182,113,.1)',pointBackgroundColor:C.emerald,borderWidth:2}
       ]
     },
     options:{
       responsive:true,maintainAspectRatio:false,
-      scales:{r:{angleLines:{color:'rgba(255,255,255,.06)'},grid:{color:'rgba(255,255,255,.06)'},pointLabels:{color:'#94a3b8',font:{size:10}},ticks:{display:false}}},
-      plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}}}
+      scales:{r:{angleLines:{color:'rgba(255,255,255,.06)'},grid:{color:'rgba(255,255,255,.06)'},pointLabels:{color:'#A9B2C6',font:{size:12}},ticks:{display:false}}},
+      plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:8}}}
     }
   });
   // Multi-line ratio trends
@@ -4690,16 +4690,16 @@ function initRatioCharts(){
     data:{
       labels:BASE.years,
       datasets:[
-        {label:'ROIC %',data:r.roic,borderColor:C.indigo,backgroundColor:'rgba(99,102,241,.1)',fill:false,pointRadius:3,borderWidth:2,tension:.3},
-        {label:'EBITDA Margin %',data:r.ebitdaMargin,borderColor:C.emerald,backgroundColor:'rgba(16,185,129,.1)',fill:false,pointRadius:3,borderWidth:2,tension:.3},
-        {label:'Cash Conv %',data:r.cashConv,borderColor:C.cyan,backgroundColor:'rgba(34,211,238,.1)',fill:false,pointRadius:3,borderWidth:2,tension:.3}
+        {label:'ROIC %',data:r.roic,borderColor:C.indigo,backgroundColor:'rgba(195,146,39,.1)',fill:false,pointRadius:3,borderWidth:2,tension:.3},
+        {label:'EBITDA Margin %',data:r.ebitdaMargin,borderColor:C.emerald,backgroundColor:'rgba(55,182,113,.1)',fill:false,pointRadius:3,borderWidth:2,tension:.3},
+        {label:'Cash Conv %',data:r.cashConv,borderColor:C.cyan,backgroundColor:'rgba(0,138,160,.1)',fill:false,pointRadius:3,borderWidth:2,tension:.3}
       ]
     },
     options:{
       responsive:true,maintainAspectRatio:false,
       interaction:{mode:'index'},
       scales:{y:{ticks:{callback:v=>v.toFixed(0)+'%'}}},
-      plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8,usePointStyle:true}},
+      plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:8,usePointStyle:true}},
         tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw.toFixed(1)+'%'}}}
     }
   });
@@ -4708,7 +4708,7 @@ function initRatioCharts(){
   if(ratioCards){
     ratioCards.innerHTML=`
       <div class="ratio-card"><div class="ratio-label">ROIC (Y5)</div><div class="ratio-value" style="color:${C.indigo}">${r.roic[4].toFixed(1)}%</div><div class="ratio-bar"><div style="width:${Math.min(r.roic[4],100)}%;background:${C.indigo}"></div></div></div>
-      <div class="ratio-card"><div class="ratio-label">Asset Turnover (Y5)</div><div class="ratio-value" style="color:${C.cyan}">${r.assetTurn[4].toFixed(1)}×</div><div class="ratio-bar"><div style="width:${Math.min(r.assetTurn[4]*10,100)}%;background:${C.cyan}"></div></div></div>
+      <div class="ratio-card"><div class="ratio-label">Asset Turnover (Y5)</div><div class="ratio-value" style="color:#1CA3B9">${r.assetTurn[4].toFixed(1)}×</div><div class="ratio-bar"><div style="width:${Math.min(r.assetTurn[4]*10,100)}%;background:${C.cyan}"></div></div></div>
       <div class="ratio-card"><div class="ratio-label">EBITDA Margin (Y5)</div><div class="ratio-value" style="color:${C.emerald}">${r.ebitdaMargin[4].toFixed(1)}%</div><div class="ratio-bar"><div style="width:${Math.min(r.ebitdaMargin[4]*2,100)}%;background:${C.emerald}"></div></div></div>
       <div class="ratio-card"><div class="ratio-label">Cash Conversion (Y5)</div><div class="ratio-value" style="color:${C.amber}">${r.cashConv[4].toFixed(0)}%</div><div class="ratio-bar"><div style="width:${Math.min(r.cashConv[4],100)}%;background:${C.amber}"></div></div></div>
     `;
@@ -4936,8 +4936,8 @@ function initMonteCarloCharts(){
 }
 function renderMCResults(results){
   monteCarloLastResults=results;
-  const fmtOrDash=value=>Number.isFinite(value)?fmtCx(value):'—';
-  const pctOrDash=value=>Number.isFinite(value)?value.toFixed(1)+'%':'—';
+  const fmtOrDash=value=>Number.isFinite(value)?fmtCx(value):'–';
+  const pctOrDash=value=>Number.isFinite(value)?value.toFixed(1)+'%':'–';
   const totalNpv=results.npv.length||1;
   const totalIrr=results.irr.length||1;
   const riskWrap=document.getElementById('mcRiskSummary');
@@ -4976,7 +4976,7 @@ function renderMCResults(results){
     type:'bar',
     data:{
       labels:npvH.labels.map(v=>fmtCx(v)),
-      datasets:[{data:npvH.bins,backgroundColor:npvH.labels.map(v=>v<0?'rgba(244,63,94,.5)':'rgba(99,102,241,.5)'),borderWidth:0,barPercentage:1,categoryPercentage:1}]
+      datasets:[{data:npvH.bins,backgroundColor:npvH.labels.map(v=>v<0?'rgba(203,55,94,.85)':'rgba(195,146,39,.85)'),borderWidth:0,barPercentage:1,categoryPercentage:1}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,
@@ -4989,7 +4989,7 @@ function renderMCResults(results){
     type:'bar',
     data:{
       labels:irrH.labels.map(v=>v.toFixed(0)+'%'),
-      datasets:[{data:irrH.bins,backgroundColor:irrH.labels.map(v=>v<STATE.wacc?'rgba(244,63,94,.5)':'rgba(16,185,129,.5)'),borderWidth:0,barPercentage:1,categoryPercentage:1}]
+      datasets:[{data:irrH.bins,backgroundColor:irrH.labels.map(v=>v<STATE.wacc?'rgba(203,55,94,.85)':'rgba(55,182,113,.85)'),borderWidth:0,barPercentage:1,categoryPercentage:1}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,
@@ -5003,10 +5003,10 @@ function renderMCResults(results){
   const confCards=document.getElementById('mcConfidence');
   if(confCards){
     confCards.innerHTML=`
-      <div class="mc-card"><div class="mc-label">NPV P10</div><div class="mc-value" style="color:${C.rose}">${fmtOrDash(p10npv)}</div></div>
+      <div class="mc-card"><div class="mc-label">NPV P10</div><div class="mc-value" style="color:#F06A86">${fmtOrDash(p10npv)}</div></div>
       <div class="mc-card"><div class="mc-label">${currentLanguage==='ru'?'NPV Медиана':'NPV Median'}</div><div class="mc-value" style="color:${C.indigo}">${fmtOrDash(p50npv)}</div></div>
       <div class="mc-card"><div class="mc-label">NPV P90</div><div class="mc-value" style="color:${C.emerald}">${fmtOrDash(p90npv)}</div></div>
-      <div class="mc-card"><div class="mc-label">IRR P10</div><div class="mc-value" style="color:${C.rose}">${pctOrDash(p10irr)}</div></div>
+      <div class="mc-card"><div class="mc-label">IRR P10</div><div class="mc-value" style="color:#F06A86">${pctOrDash(p10irr)}</div></div>
       <div class="mc-card"><div class="mc-label">${currentLanguage==='ru'?'IRR Медиана':'IRR Median'}</div><div class="mc-value" style="color:${C.indigo}">${pctOrDash(p50irr)}</div></div>
       <div class="mc-card"><div class="mc-label">IRR P90</div><div class="mc-value" style="color:${C.emerald}">${pctOrDash(p90irr)}</div></div>
     `;
@@ -5518,7 +5518,7 @@ async function generatePDF(){
       pdf.line(marginX,headerH,pageW-marginX,headerH);
       pdf.setFontSize(12);
       pdf.setTextColor(241,245,249);
-      pdf.text(`${project.title.toUpperCase()} — ${sectionTitle}`,marginX,8);
+      pdf.text(`${project.title.toUpperCase()} · ${sectionTitle}`,marginX,8);
       pdf.setFontSize(8);
       pdf.setTextColor(148,163,184);
       pdf.text(`Period: ${exportPeriod} | Exported: ${exportDate} | Part ${part}`,marginX,12);
@@ -5541,7 +5541,7 @@ async function generatePDF(){
     await wait(220);
 
     const canvas=await html2canvas(sec,{
-      backgroundColor:'#0a0e1a',
+      backgroundColor:'#111829',
       scale:2,
       useCORS:true,
       logging:false,
@@ -6045,20 +6045,20 @@ function parseWorkbook(wb,filename){
   // CapEx breakdown
   if(cap){
     const capexEntries=[
-      {label:'Rent Deposit',lookup:'Rent Deposit (3 months)',life:0,color:'#ec4899'},
-      {label:'Renovation & Fit-out',lookup:'Renovation & Fit-out',life:7,color:'#6366f1'},
-      {label:'Physio Equipment',lookup:'Physio Subtotal',life:7,color:'#22d3ee'},
-      {label:'Assessment Equipment',lookup:'Assessment Subtotal',life:7,color:'#3b82f6'},
-      {label:'Dental Equipment',lookup:'Dental Subtotal',life:7,color:'#10b981'},
-      {label:'Laboratory & Medical Equipment',lookup:'Laboratory & Medical Equipment',life:7,color:'#14b8a6'},
-      {label:'Cosmetology & Beauty',lookup:'Cosmetology & Beauty',life:7,color:'#f59e0b'},
-      {label:'Office & IT',lookup:'Office & IT Subtotal',life:7,color:'#8b5cf6'},
-      {label:'Design / MEP / Engineering',lookup:'Design / MEP / Engineering',life:7,color:'#a855f7'},
-      {label:'Licensing / Legal / Hiring / Launch',lookup:'Pre-operational Subtotal',life:0,color:'#64748b',adjustment:-120000},
-      {label:'Initial Inventory',lookup:'Initial Inventory',life:0,color:'#f97316'},
-      {label:'Pre-opening Salaries',lookup:'Pre-opening Salaries (3 mo)',life:0,color:'#fb7185'},
-      {label:'Working Capital',lookup:'Working Capital',life:0,color:'#f43f5e'},
-      {label:'Contingency',lookup:'Contingency (5%)',life:0,color:'#94a3b8'}
+      {label:'Rent Deposit',lookup:'Rent Deposit (3 months)',life:0,color:'#CF67B4'},
+      {label:'Renovation & Fit-out',lookup:'Renovation & Fit-out',life:7,color:'#C39227'},
+      {label:'Physio Equipment',lookup:'Physio Subtotal',life:7,color:'#008AA0'},
+      {label:'Assessment Equipment',lookup:'Assessment Subtotal',life:7,color:'#7E9AE5'},
+      {label:'Dental Equipment',lookup:'Dental Subtotal',life:7,color:'#37B671'},
+      {label:'Laboratory & Medical Equipment',lookup:'Laboratory & Medical Equipment',life:7,color:'#4E9E8C'},
+      {label:'Cosmetology & Beauty',lookup:'Cosmetology & Beauty',life:7,color:'#D67620'},
+      {label:'Office & IT',lookup:'Office & IT Subtotal',life:7,color:'#9C8AD9'},
+      {label:'Design / MEP / Engineering',lookup:'Design / MEP / Engineering',life:7,color:'#7F5FBB'},
+      {label:'Licensing / Legal / Hiring / Launch',lookup:'Pre-operational Subtotal',life:0,color:'#7D879C',adjustment:-120000},
+      {label:'Initial Inventory',lookup:'Initial Inventory',life:0,color:'#E39B57'},
+      {label:'Pre-opening Salaries',lookup:'Pre-opening Salaries (3 mo)',life:0,color:'#E58A8F'},
+      {label:'Working Capital',lookup:'Working Capital',life:0,color:'#CB375E'},
+      {label:'Contingency',lookup:'Contingency (5%)',life:0,color:'#A9B2C6'}
     ].map(entry=>{
       const row=findRow(cap,entry.lookup);
       let amount=row>=0?(Number(getRow(cap,row)[3])||0):0;
