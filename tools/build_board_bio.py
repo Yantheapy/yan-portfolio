@@ -37,7 +37,7 @@ BOARD = '\n'.join([
 
 
 def role(org, title, dates, text):
-    return f'      <li><b>{org}</b> — <i>{title}</i>, {dates}. {text}</li>'
+    return f'      <li><b>{org}</b> · <i>{title}</i>, {dates}. {text}</li>'
 
 
 EXECUTIVE = '\n'.join([
@@ -49,7 +49,7 @@ EXECUTIVE = '\n'.join([
          'Real estate developer; reported to the CEO and Board. Investment cases (IRR / NPV, Monte Carlo) behind board '
          'go/no-go decisions on an AED 240M+ healthcare and education portfolio; JV governance framework (Haim Global) for '
          'board approval; later adviser to the founder on a cross-border M&amp;A transaction.'),
-    role('International rehabilitation group', 'Chief Executive Officer — Transformation (fixed-term mandate)', 'Nov 2024 – May 2025',
+    role('International rehabilitation group', 'Chief Executive Officer, Transformation (fixed-term mandate)', 'Nov 2024 – May 2025',
          'Multi-country network (5,000+ patients a year, 100+ staff): P&amp;L, cash-flow forecasting and clinical protocols '
          'rebuilt; market entry in Kazakhstan, the UAE, Russia and Ukraine.'),
     role('Synergy University, Moscow', 'Chief Commercial Officer / COO', 'Jun 2023 – Nov 2024',
@@ -73,10 +73,10 @@ EXPERTISE = '\n'.join(f'    <div class="comp"><b>{k}:</b>&nbsp; {t}</div>' for k
 
 EDUCATION = '\n'.join([
     '    <ul class="edu-list">',
-    '      <li><b>TRIUM Global Executive MBA</b> (NYU Stern, LSE, HEC Paris) — 2026 – 2028, in progress; merit scholarship</li>',
-    '      <li><b>Executive MSc Health Economics, Policy and Management</b> — LSE, 2024 – 2026</li>',
-    '      <li><b>MBA, International Healthcare Management (Distinction)</b> — Frankfurt School, 2021 – 2023</li>',
-    '      <li><b>MSc &amp; BSc, Rehabilitation Medicine (Valedictorian)</b> — Vincent Pol University, 2013 – 2021</li>',
+    '      <li><b>TRIUM Global Executive MBA</b> (NYU Stern, LSE, HEC Paris), 2026 – 2028, in progress; merit scholarship</li>',
+    '      <li><b>Executive MSc Health Economics, Policy and Management</b>, LSE, 2024 – 2026</li>',
+    '      <li><b>MBA, International Healthcare Management (Distinction)</b>, Frankfurt School, 2021 – 2023</li>',
+    '      <li><b>MSc &amp; BSc, Rehabilitation Medicine (Valedictorian)</b>, Vincent Pol University, 2013 – 2021</li>',
     '    </ul>',
 ])
 
@@ -92,7 +92,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yan Ngouen — Board biography</title>
+<title>Yan Ngouen · Board biography</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="favicon.png">

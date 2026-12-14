@@ -37,6 +37,7 @@ CSS = r"""
   .headline{font-size:16px;color:var(--accent);font-weight:600;margin-top:8px}
   .contact{font-size:13.5px;color:var(--muted);margin-top:12px}
   .contact a{text-decoration:underline;text-underline-offset:3px}
+@media (pointer:coarse){main a:not([class]),.contact a{padding-top:14px;padding-bottom:14px;margin-top:-14px;margin-bottom:-14px}.toc a{padding-top:14px;padding-bottom:14px;margin-top:-10px;margin-bottom:-10px}.back{padding-top:14px;padding-bottom:14px;margin-top:-8px;margin-bottom:-8px}}
   .toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:13px}
   .toc a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
   .toc a:hover{color:var(--accent)}
@@ -175,7 +176,7 @@ QUBE = job('QUBE Development LLC (LSR Group subsidiary), real estate developer',
             'Commissioned a real-time investment analytics platform (scenario modelling, Monte Carlo) for CEO / CFO-level portfolio decisions; continued post-mandate as adviser to the founder on a cross-border M&amp;A transaction.'])
 
 SYMMETRY = job('International rehabilitation group', 'Dubai &amp; international',
-               'Chief Executive Officer — Transformation (fixed-term mandate)', 'Nov 2024 – May 2025',
+               'Chief Executive Officer, Transformation (fixed-term mandate)', 'Nov 2024 – May 2025',
                'Multi-country network · 5,000+ patients a year · 100+ clinical and administrative staff',
                keep=True, bullets=[
                 'Led market entry in Kazakhstan, the UAE, Russia and Ukraine with scalable service and commercial models.',
@@ -213,7 +214,7 @@ UMED = job('UMED, medical university (postgraduate &amp; digital health)', '',
 EARLIER = '    <p class="earlier"><b>Earlier:</b> Medical Education Director, RockTape (Europe &amp; Mediterranean), programmes in 30+ countries · 2018 – 2019</p>'
 
 EDUCATION = '\n'.join([
-    edu('TRIUM — NYU Stern / LSE / HEC Paris', 'New York · London · Paris',
+    edu('TRIUM · NYU Stern / LSE / HEC Paris', 'New York · London · Paris',
         'Global Executive MBA (in progress)', '2026 – 2028', 'US$30,000 merit scholarship'),
     edu('London School of Economics and Political Science (LSE)', 'London, UK',
         'Executive MSc Health Economics, Policy and Management', '2024 – 2026',
@@ -265,7 +266,7 @@ VARIANTS = {
         achievements=[
             '<b>Synergy University:</b> ~40% revenue CAGR on ~RUB 1B across six business units and 150+ staff; four medical-clinic M&amp;A transactions led end to end.',
             '<b>Multi-country rehabilitation network:</b> P&amp;L, cash-flow forecasting and clinical protocols rebuilt under a fixed-term CEO transformation mandate: 5,000+ patients a year, 100+ staff.',
-            '<b>DHA-regulated dental clinic:</b> operating model rebuilt in seven weeks — a 31-KPI Balanced Scorecard, 14 SOPs to DHA / JCI / ISO 13485 and the JCI accreditation pathway.',
+            '<b>DHA-regulated dental clinic:</b> operating model rebuilt in seven weeks: a 31-KPI Balanced Scorecard, 14 SOPs to DHA / JCI / ISO 13485 and the JCI accreditation pathway.',
             '<b>Capital:</b> AED 240M+ healthcare and education portfolio structured for board go/no-go decisions; AED 1.0B+ collection turned into an investable institution with an AED 204.8M project-finance facility.',
         ],
         competencies=[
@@ -287,7 +288,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yan Ngouen — CV</title>
+<title>Yan Ngouen · CV</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="favicon.png">
